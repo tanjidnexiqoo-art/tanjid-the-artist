@@ -1,0 +1,496 @@
+{
+  "seo": {
+    "title": "Tanjid Islam — Freelance Video Editor & Graphic Designer",
+    "description": "Freelance video editor & graphic designer for brands in the US, UK, Europe, Australia and the Middle East. Reels, Shorts, motion graphics & brand design.",
+    "siteName": "tanjid the artist",
+    "siteUrl": "https://tanjidislam.vercel.app",
+    "ogImage": "og-image.jpg",
+    "areaServed": [
+      "United States",
+      "Canada",
+      "United Kingdom",
+      "Europe",
+      "Australia",
+      "New Zealand",
+      "United Arab Emirates",
+      "Saudi Arabia",
+      "Qatar"
+    ]
+  },
+  "brand": {
+    "first": "tanjid",
+    "mid": "the",
+    "last": "artist",
+    "cta": "Start a project"
+  },
+  "intro": {
+    "enabled": false,
+    "text": "Welcome to my creative journey"
+  },
+  "hero": {
+    "video": "showreel.mp4",
+    "poster": "showreel-poster.jpg",
+    "label": "Showreel 2026",
+    "title": "Watch the showreel",
+    "subtitle": "Video editing, motion graphics and graphic design in 90 seconds",
+    "autoplay": true,
+    "videoMobile": "showreel-720.mp4"
+  },
+  "profile": {
+    "name": "Tanjid Islam",
+    "role": "Graphic designer, video editor & motion designer",
+    "avatar": "tanjid-sm.webp",
+    "photo": "tanjid.webp",
+    "location": "Dhaka, Bangladesh",
+    "status": "Open to projects"
+  },
+  "spotlight": {
+    "wordFirst": "Tanjid",
+    "wordLast": "Islam",
+    "subBold": "Graphic designer, video editor & motion designer",
+    "subRest": "making brands look",
+    "subAccent": "unforgettable",
+    "cards": [
+      {
+        "image": "work/dpl_h.webp",
+        "title": "Dreamer Properties",
+        "subtitle": "Real estate"
+      },
+      {
+        "image": "work/ca1.webp",
+        "title": "Cafina Coffee",
+        "subtitle": "Product poster"
+      },
+      {
+        "image": "work/tv1.webp",
+        "title": "Tech Vault",
+        "subtitle": "Social campaign"
+      },
+      {
+        "image": "work/ar3.webp",
+        "title": "Dr. Arif",
+        "subtitle": "Healthcare campaign"
+      },
+      {
+        "image": "work/hp1.webp",
+        "title": "Heritage Architects",
+        "subtitle": "Interior post"
+      },
+      {
+        "image": "work/fu4.webp",
+        "title": "Fresh Up",
+        "subtitle": "Can design"
+      }
+    ],
+    "tags": [
+      "Graphic design",
+      "Video editing",
+      "Motion design",
+      "AI work"
+    ],
+    "locationLine": "Dhaka · working worldwide",
+    "primaryCta": "See my work",
+    "secondaryCta": "WhatsApp"
+  },
+  "portfolio": {
+    "label": "(Selected work)",
+    "title": "Selected work,",
+    "accent": "four ways",
+    "lede": "Real projects for real brands: short-form video editing, motion graphics, social media design and AI visuals. Hover a video to play it, or jump to the craft you came for.",
+    "sections": [
+      {
+        "id": "graphic",
+        "title": "Graphic design",
+        "icon": "pen",
+        "count": "",
+        "description": "Social media posters, ad creatives, brand identities and packaging for healthcare, real estate, interior, food and tech brands.",
+        "layout": "masonry",
+        "moreLabel": "See more on Behance",
+        "moreUrl": "https://www.behance.net/tanjidislam03",
+        "items": [
+          {
+            "type": "image",
+            "src": "work/ar2.webp",
+            "poster": "",
+            "title": "Dr. Arif Hip Knee Center",
+            "subtitle": "ACL surgery awareness",
+            "tag": "Healthcare",
+            "shape": "auto",
+            "size": "normal"
+          }
+        ],
+        "tools": [],
+        "limit": 7,
+        "morePos": 7,
+        "moreTileLabel": "Show more"
+      },
+      {
+        "id": "video",
+        "title": "Video editing",
+        "icon": "film",
+        "count": "",
+        "description": "Instagram Reels, TikToks, YouTube Shorts, talking-head videos, launch videos and 3D walkthroughs, cut so people keep watching past the first three seconds.",
+        "layout": "reels",
+        "moreLabel": "",
+        "moreUrl": "",
+        "items": [
+          {
+            "type": "video",
+            "src": "work/hr1.mp4",
+            "poster": "work/hr1.jpg",
+            "title": "Heritage Architects",
+            "subtitle": "Interior sales reel",
+            "tag": "",
+            "shape": "vertical",
+            "size": "normal"
+          }
+        ],
+        "tools": []
+      },
+      {
+        "id": "motion",
+        "title": "Motion design",
+        "icon": "motion",
+        "count": "",
+        "description": "Motion graphics for SaaS and e-commerce explainers, paper-collage ads, logo animations and plan-to-3D animation, built in After Effects.",
+        "layout": "bento",
+        "moreLabel": "",
+        "moreUrl": "",
+        "items": [
+          {
+            "type": "video",
+            "src": "work/eco3.mp4",
+            "poster": "work/eco3.jpg",
+            "title": "Infusions Tech",
+            "subtitle": "E-commerce SaaS animation",
+            "tag": "After Effects",
+            "shape": "auto",
+            "size": "big"
+          }
+        ],
+        "tools": []
+      },
+      {
+        "id": "ai",
+        "title": "AI work",
+        "icon": "spark",
+        "count": "",
+        "description": "AI video and AI product ads — generated, directed, edited and finished by hand.",
+        "layout": "feature",
+        "moreLabel": "",
+        "moreUrl": "",
+        "tools": [
+          "Midjourney",
+          "Kling AI",
+          "Adobe Firefly",
+          "Runway",
+          "ElevenLabs"
+        ],
+        "items": [
+          {
+            "type": "video",
+            "src": "work/coke3.mp4",
+            "poster": "work/coke3.jpg",
+            "title": "Coca-Cola spec ad",
+            "subtitle": "AI commercial concept",
+            "tag": "AI video",
+            "shape": "auto",
+            "size": "normal"
+          }
+        ]
+      }
+    ]
+  },
+  "services": {
+    "label": "(Services)",
+    "title": "How I can",
+    "accent": "help you",
+    "lede": "Hire a remote video editor and graphic designer for one piece or a full month of content. I work with brands across the US, Europe, Australia and the Middle East.",
+    "items": [
+      {
+        "icon": "film",
+        "title": "Short-form video editing",
+        "text": "My most requested service: Instagram Reels, TikToks and YouTube Shorts edited to hook fast and hold attention.",
+        "featured": true,
+        "bullets": [
+          "Hook-first pacing",
+          "Animated captions",
+          "Sound design and music",
+          "Every aspect ratio delivered"
+        ]
+      },
+      {
+        "icon": "motion",
+        "title": "Motion design",
+        "text": "Motion graphics, SaaS explainer videos, logo animations and 3D text.",
+        "featured": false,
+        "bullets": []
+      },
+      {
+        "icon": "pen",
+        "title": "Graphic design",
+        "text": "Social media posts, ad creatives, brand kits and print design.",
+        "featured": false,
+        "bullets": []
+      },
+      {
+        "icon": "spark",
+        "title": "AI visuals",
+        "text": "AI images and AI video for ads and content, finished by a designer.",
+        "featured": false,
+        "bullets": []
+      },
+      {
+        "icon": "cam",
+        "title": "Cinematography",
+        "text": "Product, interview and event shoots in Dhaka.",
+        "featured": false,
+        "bullets": []
+      }
+    ],
+    "steps": [
+      {
+        "title": "Brief",
+        "text": "You share the goal, audience and references."
+      },
+      {
+        "title": "Concept",
+        "text": "I send style frames or an edit plan to approve."
+      },
+      {
+        "title": "Create",
+        "text": "I design, edit and animate, with updates along the way."
+      },
+      {
+        "title": "Deliver",
+        "text": "Two rounds of changes, then files for every platform."
+      }
+    ]
+  },
+  "clients": {
+    "label": "(Clients)",
+    "title": "Brands I've",
+    "accent": "worked with",
+    "lede": "Brands in Bangladesh and around the world.",
+    "logos": [
+      {
+        "logo": "logos/arif.png",
+        "name": "Dr. Arif Hip Knee Center",
+        "subtitle": ""
+      },
+      {
+        "logo": "logos/heritage.png",
+        "name": "Heritage Architects",
+        "subtitle": ""
+      },
+      {
+        "logo": "logos/dpl.png",
+        "name": "Dreamer Properties",
+        "subtitle": ""
+      },
+      {
+        "logo": "logos/greenbay.png",
+        "name": "GreenBay Landmark",
+        "subtitle": ""
+      },
+      {
+        "logo": "logos/nilkona.png",
+        "name": "Nilkona",
+        "subtitle": ""
+      },
+      {
+        "logo": "logos/yifo.png",
+        "name": "YIFO",
+        "subtitle": ""
+      },
+      {
+        "logo": "logos/nexiqoo.png",
+        "name": "Nexiqoo",
+        "subtitle": ""
+      },
+      {
+        "logo": "logos/mediabuyer.png",
+        "name": "Media Buyer IT",
+        "subtitle": ""
+      },
+      {
+        "logo": "logos/nuvee.png",
+        "name": "Nuvee",
+        "subtitle": ""
+      },
+      {
+        "logo": "logos/pindhaan.png",
+        "name": "Pindhaan",
+        "subtitle": ""
+      },
+      {
+        "logo": "logos/mukul.png",
+        "name": "Mukul Engineering",
+        "subtitle": ""
+      },
+      {
+        "logo": "logos/nains.png",
+        "name": "Nains Corporation",
+        "subtitle": ""
+      },
+      {
+        "logo": "logos/uthan.png",
+        "name": "Uthan",
+        "subtitle": ""
+      },
+      {
+        "logo": "",
+        "name": "Infusions Tech",
+        "subtitle": "SaaS & e-commerce"
+      },
+      {
+        "logo": "",
+        "name": "Sentory1",
+        "subtitle": "Global"
+      }
+    ],
+    "quotes": []
+  },
+  "about": {
+    "label": "(About)",
+    "title": "Designer's eye,",
+    "accent": "editor's rhythm",
+    "bio": "I'm Tanjid Islam, a freelance graphic designer and video editor based in Dhaka, Bangladesh. Since 2025 I've worked remotely with brands in Bangladesh and around the world.\n\nI edit short-form video for Instagram, TikTok and YouTube, design motion graphics and create social media and brand visuals. In every project I care about one thing: that people stop scrolling and remember the brand.",
+    "timeline": [
+      {
+        "time": "Sep 2026 – now",
+        "title": "Infusions Tech",
+        "role": "Video editor and designer"
+      },
+      {
+        "time": "Jul – Sep 2026",
+        "title": "YIFO",
+        "role": "Remote reels editor"
+      },
+      {
+        "time": "Jan – Jul 2026",
+        "title": "Nexico",
+        "role": "Branding, posters and reels"
+      },
+      {
+        "time": "2025 – now",
+        "title": "Freelance",
+        "role": "Video, motion and graphic design"
+      }
+    ],
+    "tools": [
+      "Premiere Pro",
+      "After Effects",
+      "DaVinci Resolve",
+      "CapCut",
+      "Photoshop",
+      "Illustrator",
+      "Figma"
+    ]
+  },
+  "contact": {
+    "title": "Got a project?",
+    "accent": "Let's make it.",
+    "lede": "Tell me what you're making. I usually reply within a few hours and work with clients across US, European, Australian and Gulf time zones.",
+    "email": "tanjidislam40@gmail.com",
+    "whatsapp": "+880 1862-325906",
+    "channels": [
+      {
+        "icon": "mail",
+        "label": "Email",
+        "value": "tanjidislam40@gmail.com",
+        "url": "mailto:tanjidislam40@gmail.com"
+      },
+      {
+        "icon": "whatsapp",
+        "label": "WhatsApp",
+        "value": "+880 1862-325906",
+        "url": "https://wa.me/8801862325906"
+      },
+      {
+        "icon": "linkedin",
+        "label": "LinkedIn",
+        "value": "in/tanjidislam03",
+        "url": "https://www.linkedin.com/in/tanjidislam03"
+      },
+      {
+        "icon": "behance",
+        "label": "Behance",
+        "value": "tanjidislam03",
+        "url": "https://www.behance.net/tanjidislam03"
+      }
+    ],
+    "needs": [
+      "Video editing",
+      "Motion design",
+      "Graphic design",
+      "AI visuals"
+    ],
+    "budgets": [
+      "Under $200",
+      "$200 – $500",
+      "$500 – $1,000",
+      "$1,000 or more",
+      "Not sure yet"
+    ]
+  },
+  "socials": [
+    {
+      "network": "linkedin",
+      "url": "https://www.linkedin.com/in/tanjidislam03"
+    },
+    {
+      "network": "behance",
+      "url": "https://www.behance.net/tanjidislam03"
+    },
+    {
+      "network": "youtube",
+      "url": "https://www.youtube.com/@tanjidislam03"
+    },
+    {
+      "network": "facebook",
+      "url": "https://www.facebook.com/tanjid.islam.0704"
+    },
+    {
+      "network": "instagram",
+      "url": "https://www.instagram.com/tanjid.islam.0704"
+    },
+    {
+      "network": "whatsapp",
+      "url": "https://wa.me/8801862325906"
+    },
+    {
+      "network": "telegram",
+      "url": ""
+    },
+    {
+      "network": "website",
+      "url": ""
+    },
+    {
+      "network": "x",
+      "url": ""
+    }
+  ],
+  "footer": {
+    "logo": "",
+    "giantText": "Tanjid Islam",
+    "copyright": "© 2026 tanjidtheartist",
+    "tagline": "Made in Dhaka",
+    "showSocials": true,
+    "links": [
+      {
+        "label": "Work",
+        "url": "#portfolio"
+      },
+      {
+        "label": "Services",
+        "url": "#services"
+      },
+      {
+        "label": "Contact",
+        "url": "#contact"
+      }
+    ]
+  }
+}

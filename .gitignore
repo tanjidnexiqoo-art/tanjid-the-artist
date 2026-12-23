@@ -1,0 +1,6 @@
+# private / local-only
+data/admin.json
+data/backups/
+node_modules/
+.DS_Store
+*.part

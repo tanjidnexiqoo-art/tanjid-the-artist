@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin — tanjidtheartist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600..800&family=Manrope:wght@400..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#EDE6E0;--paper:#F6F1EC;--card:#FFFDFB;--ink:#140707;--ink2:#5B4744;--line:rgba(20,7,7,.12);--line2:rgba(20,7,7,.22);--wine:#8A1A18;--crimson:#9B1F1C;--accent:#C9352E;--rose:#E7B5AC;--ok:#2F6B3A;--r:14px;--grad:linear-gradient(135deg,#520F0F,#9B1F1C 60%,#C9352E)}
+*{box-sizing:border-box}html,body{margin:0}
+body{font:15px/1.5 Manrope,system-ui,sans-serif;color:var(--ink);background:var(--ivory)}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{font-family:Syne,sans-serif;margin:0;letter-spacing:-.01em}
+a{color:var(--wine)}
+.i{width:18px;height:18px;flex:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line2);background:var(--card);border-radius:999px;padding:8px 16px;cursor:pointer;font-weight:600;font-size:14px;white-space:nowrap;text-decoration:none;color:var(--ink)}
+.btn:hover{border-color:var(--ink)}
+.btn.fire{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 6px 18px -8px rgba(138,26,24,.7)}
+.btn.fire:disabled{opacity:.45;box-shadow:none;cursor:default}
+.btn.ghost{background:transparent}
+.btn.sm{padding:5px 11px;font-size:13px}
+.btn.icon{padding:7px;border-radius:10px}
+.btn.danger{color:var(--crimson)}
+.btn.danger:hover{border-color:var(--crimson);background:#fbeceb}
+
+/* login */
+#login[hidden]{display:none}
+#login{min-height:100vh;display:grid;place-items:center;padding:24px}
+.login-card{width:min(400px,100%);background:var(--card);border:1px solid var(--line);border-radius:22px;padding:34px;box-shadow:0 30px 60px -30px rgba(82,15,15,.35)}
+.login-card h1{font-size:26px}.login-card h1 em{font-family:'Instrument Serif',serif;font-weight:400;color:var(--wine)}
+.login-card p{color:var(--ink2);margin:6px 0 22px}
+.login-card .btn{width:100%;justify-content:center;margin-top:14px;padding:12px}
+.msg{color:var(--crimson);font-size:14px;min-height:20px;margin-top:10px}
+
+/* layout */
+#app{display:none;min-height:100vh;grid-template-columns:240px 1fr}
+#app.on{display:grid}
+aside{background:#1A0A09;color:#F3E9E4;padding:22px 14px;position:sticky;top:0;height:100vh;overflow:auto;display:flex;flex-direction:column;gap:4px}
+.logo{font-family:Syne;font-weight:800;font-size:19px;padding:4px 10px 18px}.logo em{font-family:'Instrument Serif';font-weight:400;font-style:italic;color:var(--rose);padding:0 3px}
+.logo small{display:block;font:500 12px Manrope;color:#B9A39E;margin-top:2px}
+.tab{display:flex;align-items:center;gap:10px;background:none;border:0;color:#D9C9C4;padding:10px 12px;border-radius:10px;cursor:pointer;text-align:left;font-weight:600}
+.tab:hover{background:rgba(255,255,255,.06);color:#fff}
+.tab[aria-current=true]{background:var(--grad);color:#fff}
+aside .sp{flex:1}
+aside .btn{background:transparent;color:#D9C9C4;border-color:rgba(255,255,255,.18)}
+main{min-width:0}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:14px 28px;background:rgba(237,230,224,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top h2{font-size:20px;flex:1}
+.state{font-size:13px;color:var(--ink2)}.state.dirty{color:var(--crimson);font-weight:600}
+.menu-toggle{display:none}
+.pane{padding:26px 28px 120px;max-width:980px}
+.pane>p.hint{color:var(--ink2);margin:-6px 0 20px}
+
+/* form */
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin-bottom:18px}
+.box>h3{font-size:16px;margin-bottom:4px}.box>.sub{color:var(--ink2);font-size:13.5px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+.f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.f.full{grid-column:1/-1}
+.f>label,.f>.lab{font-size:13px;font-weight:700;color:var(--ink)}
+.f .help{font-size:12.5px;color:var(--ink2)}
+input[type=text],input[type=url],input[type=password],input[type=email],select,textarea{width:100%;border:1px solid var(--line2);background:#fff;border-radius:10px;padding:9px 12px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--wine);box-shadow:0 0 0 3px rgba(201,53,46,.14)}
+textarea{min-height:90px;resize:vertical;line-height:1.55}
+.check{display:flex;align-items:center;gap:10px;font-weight:600;cursor:pointer}
+.check input{width:18px;height:18px;accent-color:var(--wine)}
+
+/* media field */
+.media{display:flex;gap:12px;align-items:flex-start}
+.thumb{width:92px;height:92px;border-radius:10px;background:repeating-conic-gradient(#eee 0 25%,#fff 0 50%) 0 0/14px 14px;border:1px solid var(--line);flex:none;overflow:hidden;display:grid;place-items:center;color:var(--ink2);font-size:11px;text-align:center}
+.thumb img,.thumb video{width:100%;height:100%;object-fit:cover;display:block}
+.media .col{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.media .row{display:flex;gap:6px;flex-wrap:wrap}
+.prog{height:6px;border-radius:9px;background:var(--line);overflow:hidden;display:none}.prog i{display:block;height:100%;width:0;background:var(--grad);transition:width .2s}
+.drop{outline:2px dashed var(--accent);outline-offset:4px;border-radius:12px}
+
+/* lists */
+.list{display:flex;flex-direction:column;gap:10px}
+.item{border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.item-h{display:flex;align-items:center;gap:8px;padding:8px 10px 8px 12px;cursor:pointer;user-select:none}
+.item-h .mini{width:38px;height:38px;border-radius:8px;object-fit:cover;background:#ddd;flex:none}
+.item-h .t{flex:1;min-width:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item-h .t small{font-weight:500;color:var(--ink2);margin-left:6px}
+.item-h .acts{display:flex;gap:4px}
+.item-b{padding:4px 14px 16px;border-top:1px solid var(--line);display:none}
+.item.open>.item-b{display:block}
+.item.open>.item-h .chev{transform:rotate(180deg)}
+.chev{transition:transform .2s}
+.list-foot{display:flex;gap:8px;margin-top:4px;flex-wrap:wrap}
+.tags{display:flex;flex-wrap:wrap;gap:6px;border:1px solid var(--line2);border-radius:10px;padding:6px;background:#fff}
+.tags span{display:inline-flex;align-items:center;gap:4px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:3px 6px 3px 10px;font-size:13px}
+.tags span button{border:0;background:none;cursor:pointer;color:var(--ink2);padding:0 3px;font-size:15px;line-height:1}
+.tags input{border:0;outline:0;flex:1;min-width:120px;padding:4px}
+.empty{color:var(--ink2);font-size:14px;padding:14px;border:1px dashed var(--line2);border-radius:12px;text-align:center}
+.sec-card .item-h{padding:12px 12px 12px 16px}.sec-card .item-h .t{font-size:16px}
+
+/* library modal */
+dialog{border:0;border-radius:20px;padding:0;width:min(860px,94vw);max-height:86vh;box-shadow:0 40px 80px -30px rgba(0,0,0,.5);background:var(--card)}
+dialog::backdrop{background:rgba(20,7,7,.45);backdrop-filter:blur(3px)}
+.dlg-h{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid var(--line)}.dlg-h h3{flex:1}
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;padding:18px 20px;overflow:auto;max-height:calc(86vh - 70px)}
+.lib figure{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper);display:flex;flex-direction:column}
+.lib figure .pv{aspect-ratio:1;background:#ddd;cursor:pointer}.lib figure .pv img,.lib figure .pv video{width:100%;height:100%;object-fit:cover;display:block}
+.lib figcaption{font-size:11.5px;padding:6px 8px;display:flex;gap:4px;align-items:center}.lib figcaption span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lib h4{grid-column:1/-1;margin:6px 0 0;font:700 13px Manrope;color:var(--ink2)}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;opacity:0;transition:.25s;z-index:100;pointer-events:none;max-width:90vw}
+.toast.on{opacity:1;transform:translateX(-50%)}.toast.err{background:var(--crimson)}
+.backups{display:flex;flex-direction:column;gap:6px;max-height:300px;overflow:auto}
+.backups div{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font-size:13.5px}.backups div span{flex:1}
+
+@media (max-width:880px){
+  #app.on{grid-template-columns:1fr}
+  aside{position:fixed;inset:0 auto 0 0;width:260px;z-index:50;transform:translateX(-100%);transition:transform .25s}
+  aside.open{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.4)}
+  .menu-toggle{display:inline-flex}
+  .grid{grid-template-columns:1fr}
+  .pane{padding:18px 14px 120px}.top{padding:12px 14px}
+  .top .hide-sm{display:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="a-up" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="a-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="a-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></g></symbol>
+    <symbol id="a-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="a-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="a-up2" viewBox="0 0 24 24"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 20h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="a-grid" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></g></symbol>
+    <symbol id="a-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g></symbol>
+    <symbol id="a-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="a-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<!-- LOGIN -->
+<section id="login" hidden>
+  <form class="login-card" id="loginForm">
+    <h1>tanjid <em>the</em> artist</h1>
+    <p id="loginHint">Log in to edit your website.</p>
+    <div class="f"><label for="pw">Password</label><input type="password" id="pw" autocomplete="current-password" required></div>
+    <div class="f" id="pw2Wrap" hidden style="margin-top:12px"><label for="pw2">Repeat password</label><input type="password" id="pw2" autocomplete="new-password"></div>
+    <button class="btn fire" type="submit" id="loginBtn">Log in</button>
+    <div class="msg" id="loginMsg" role="alert"></div>
+  </form>
+</section>
+
+<!-- APP -->
+<div id="app">
+  <aside id="side">
+    <div class="logo">tanjid<em>the</em>artist<small>Website admin</small></div>
+    <nav id="tabs" aria-label="Sections"></nav>
+    <div class="sp"></div>
+    <a class="btn sm" href="/" target="_blank" rel="noopener"><svg class="i"><use href="#a-eye"/></svg>Open website</a>
+    <button class="btn sm" id="logout">Log out</button>
+  </aside>
+  <main>
+    <div class="top">
+      <button class="btn icon menu-toggle" id="menuToggle" aria-label="Open sections"><svg class="i"><use href="#a-menu"/></svg></button>
+      <h2 id="paneTitle"></h2>
+      <span class="state" id="state" role="status">All changes saved</span>
+      <a class="btn ghost hide-sm" href="/" target="_blank" rel="noopener"><svg class="i"><use href="#a-eye"/></svg>View site</a>
+      <button class="btn fire" id="save" disabled>Save changes</button>
+    </div>
+    <div class="pane" id="pane"></div>
+  </main>
+</div>
+
+<dialog id="libDlg">
+  <div class="dlg-h"><h3>Media library</h3><label class="btn sm"><svg class="i"><use href="#a-up2"/></svg>Upload<input type="file" id="libUpload" accept="image/*,video/*" multiple hidden></label><button class="btn icon" id="libClose" aria-label="Close"><svg class="i"><use href="#a-x"/></svg></button></div>
+  <div class="lib" id="lib"></div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+const $ = s => document.querySelector(s);
+const el = (tag, attrs = {}, ...kids) => { const n = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (v == null || v === false) continue; if (k === 'class') n.className = v; else if (k.startsWith('on')) n.addEventListener(k.slice(2), v); else if (k === 'html') n.innerHTML = v; else n.setAttribute(k, v === true ? '' : v); } for (const k of kids.flat()) if (k != null && k !== false) n.append(k.nodeType ? k : document.createTextNode(k)); return n; };
+const app = (n, ...k) => n.append(...k.filter(x => x != null && x !== false));
+const svg = (id, cls = 'i') => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('class', cls); const u = document.createElementNS('http://www.w3.org/2000/svg', 'use'); u.setAttribute('href', '#' + id); s.append(u); return s; };
+const isVideo = p => /\.(mp4|webm|mov|m4v)(\?|$)/i.test(p || '');
+const clone = o => JSON.parse(JSON.stringify(o));
+let token = localStorage.getItem('tta_token') || '';
+let C = null, dirty = false, current = 'site';
+
+/* ---------- api ---------- */
+async function api(path, opts = {}) {
+  const r = await fetch(path, { ...opts, headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}), ...(opts.headers || {}) } });
+  const data = await r.json().catch(() => ({}));
+  if (r.status === 401 && path !== '/api/login') { showLogin('Your session ended. Log in again.'); throw new Error('auth'); }
+  if (!r.ok) throw new Error(data.error || 'Request failed (' + r.status + ')');
+  return data;
+}
+function toast(msg, err) { const t = $('#toast'); t.textContent = msg; t.className = 'toast on' + (err ? ' err' : ''); clearTimeout(t._t); t._t = setTimeout(() => t.className = 'toast', 2800); }
+
+/* ---------- upload with progress (+ auto poster for videos) ---------- */
+function upload(file, onProgress) {
+  return new Promise((ok, bad) => {
+    const x = new XMLHttpRequest();
+    x.open('POST', '/api/upload?name=' + encodeURIComponent(file.name));
+    x.setRequestHeader('Authorization', 'Bearer ' + token);
+    x.setRequestHeader('Content-Type', 'application/octet-stream');
+    x.upload.onprogress = e => e.lengthComputable && onProgress && onProgress(e.loaded / e.total);
+    x.onload = () => { let d = {}; try { d = JSON.parse(x.responseText); } catch {} x.status < 300 ? ok(d.path) : bad(new Error(d.error || 'Upload failed')); };
+    x.onerror = () => bad(new Error('Upload failed. Check that the server is running.'));
+    x.send(file);
+  });
+}
+function posterFromVideo(file) {
+  return new Promise(ok => {
+    const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = URL.createObjectURL(file);
+    const done = b => { URL.revokeObjectURL(v.src); ok(b); };
+    v.onloadeddata = () => { v.currentTime = Math.min(1, (v.duration || 2) / 3); };
+    v.onseeked = () => { const w = Math.min(960, v.videoWidth || 960), h = Math.round(w * (v.videoHeight / v.videoWidth || .5625)); const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(v, 0, 0, w, h); c.toBlob(b => done(b), 'image/jpeg', .82); };
+    v.onerror = () => done(null); setTimeout(() => done(null), 15000);
+  });
+}
+async function uploadWithPoster(file, onProgress) {
+  const src = await upload(file, onProgress);
+  let poster = '';
+  if (file.type.startsWith('video')) { const b = await posterFromVideo(file); if (b) poster = await upload(new File([b], file.name.replace(/\.\w+$/, '') + '-poster.jpg', { type: 'image/jpeg' })).catch(() => ''); }
+  return { src, poster };
+}
+
+/* ---------- state ---------- */
+function markDirty() { dirty = true; $('#state').textContent = 'Unsaved changes'; $('#state').className = 'state dirty'; $('#save').disabled = false; }
+function markClean() { dirty = false; $('#state').textContent = 'All changes saved'; $('#state').className = 'state'; $('#save').disabled = true; }
+addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+const get = (o, p) => p.split('.').reduce((a, k) => a == null ? a : a[k], o);
+const set = (o, p, v) => { const ks = p.split('.'), last = ks.pop(); const t = ks.reduce((a, k) => a[k] ??= {}, o); t[last] = v; };
+
+/* ---------- field builders ---------- */
+const ICONS = ['pen', 'film', 'motion', 'spark', 'cam', 'globe', 'mail', 'chat', 'play', 'arrow'];
+const NETWORKS = [['linkedin', 'LinkedIn'], ['behance', 'Behance'], ['youtube', 'YouTube'], ['facebook', 'Facebook'], ['instagram', 'Instagram'], ['whatsapp', 'WhatsApp'], ['telegram', 'Telegram'], ['x', 'X (Twitter)'], ['tiktok', 'TikTok'], ['website', 'Website'], ['email', 'Email']];
+
+function field(obj, f) {
+  const wrap = el('div', { class: 'f' + (f.full || ['textarea', 'media', 'tags', 'list'].includes(f.type) ? ' full' : '') });
+  const id = 'f' + Math.random().toString(36).slice(2, 9);
+  const val = get(obj, f.key);
+  const label = f.label ? el('label', { for: id }, f.label) : null;
+  const help = f.help ? el('span', { class: 'help' }, f.help) : null;
+  const on = v => { set(obj, f.key, v); markDirty(); f.onChange && f.onChange(v); };
+  if (f.type === 'bool') { app(wrap, el('label', { class: 'check' }, el('input', { type: 'checkbox', checked: val === undefined ? !!f.defaultTrue : !!val, onchange: e => on(e.target.checked) }), f.label), help); return wrap; }
+  if (f.type === 'select') { const s = el('select', { id, onchange: e => on(e.target.value) }, ...f.options.map(o => { const [v, l] = Array.isArray(o) ? o : [o, o]; return el('option', { value: v, selected: v === (val ?? f.default) }, l); })); app(wrap, label, s, help); return wrap; }
+  if (f.type === 'textarea') { app(wrap, label, el('textarea', { id, rows: f.rows || 4, placeholder: f.placeholder, oninput: e => on(e.target.value) }, val ?? ''), help); return wrap; }
+  if (f.type === 'tags') { app(wrap, el('span', { class: 'lab' }, f.label), tagsInput(obj, f.key), help || el('span', { class: 'help' }, 'Type and press Enter to add. Click × to remove.')); return wrap; }
+  if (f.type === 'media') { app(wrap, el('span', { class: 'lab' }, f.label), mediaInput(obj, f), help); return wrap; }
+  app(wrap, label, el('input', { id, type: f.type === 'url' ? 'text' : 'text', value: val ?? '', placeholder: f.placeholder, oninput: e => on(e.target.value) }), help); return wrap;
+}
+function tagsInput(obj, key) {
+  if (!Array.isArray(get(obj, key))) set(obj, key, []);
+  const box = el('div', { class: 'tags' });
+  const draw = () => { box.replaceChildren(...get(obj, key).map((t, i) => el('span', {}, t, el('button', { type: 'button', 'aria-label': 'Remove ' + t, onclick: () => { get(obj, key).splice(i, 1); markDirty(); draw(); } }, '×'))), input); input.focus({ preventScroll: true }); };
+  const input = el('input', { type: 'text', placeholder: 'Add…', onkeydown: e => { if ((e.key === 'Enter' || e.key === ',') && input.value.trim()) { e.preventDefault(); get(obj, key).push(input.value.trim()); input.value = ''; markDirty(); draw(); } else if (e.key === 'Backspace' && !input.value && get(obj, key).length) { get(obj, key).pop(); markDirty(); draw(); } } });
+  box.replaceChildren(...get(obj, key).map((t, i) => el('span', {}, t, el('button', { type: 'button', 'aria-label': 'Remove ' + t, onclick: () => { get(obj, key).splice(i, 1); markDirty(); draw(); } }, '×'))), input);
+  return box;
+}
+function mediaInput(obj, f) {
+  const thumb = el('div', { class: 'thumb' }), path = el('input', { type: 'text', placeholder: 'uploads/file.jpg or https://…' }), bar = el('i'), prog = el('div', { class: 'prog' }, bar);
+  const accept = f.accept === 'image' ? 'image/*' : f.accept === 'video' ? 'video/*' : 'image/*,video/*';
+  const file = el('input', { type: 'file', accept, hidden: true });
+  const show = () => { const v = get(obj, f.key) || ''; path.value = v; thumb.replaceChildren(v ? (isVideo(v) ? el('video', { src: '/' + v.replace(/^\//, ''), muted: true, preload: 'metadata' }) : el('img', { src: /^https?:/.test(v) ? v : '/' + v.replace(/^\//, ''), alt: '' })) : 'No file'); };
+  const apply = (src, poster) => { set(obj, f.key, src); if (f.posterKey && poster) set(obj, f.posterKey, poster); if (f.typeKey) set(obj, f.typeKey, isVideo(src) ? 'video' : 'image'); markDirty(); show(); f.onChange && f.onChange(src); };
+  const doUpload = async fl => { if (!fl) return; prog.style.display = 'block'; bar.style.width = '0'; try { const r = await uploadWithPoster(fl, p => bar.style.width = (p * 100) + '%'); apply(r.src, r.poster); toast('Uploaded ' + fl.name); } catch (e) { toast(e.message, true); } prog.style.display = 'none'; };
+  file.onchange = () => doUpload(file.files[0]);
+  path.oninput = () => { set(obj, f.key, path.value.trim()); if (f.typeKey) set(obj, f.typeKey, isVideo(path.value) ? 'video' : 'image'); markDirty(); show(); };
+  const box = el('div', { class: 'media' }, thumb, el('div', { class: 'col' }, path, el('div', { class: 'row' },
+    el('button', { type: 'button', class: 'btn sm', onclick: () => file.click() }, svg('a-up2'), 'Upload'),
+    el('button', { type: 'button', class: 'btn sm', onclick: () => openLibrary(src => apply(src, '')) }, svg('a-grid'), 'Choose from library'),
+    get(obj, f.key) && f.clearable !== false ? el('button', { type: 'button', class: 'btn sm danger', onclick: () => { apply('', ''); } }, 'Remove') : null), prog), file);
+  box.addEventListener('dragover', e => { e.preventDefault(); box.classList.add('drop'); });
+  box.addEventListener('dragleave', () => box.classList.remove('drop'));
+  box.addEventListener('drop', e => { e.preventDefault(); box.classList.remove('drop'); doUpload(e.dataTransfer.files[0]); });
+  show(); return box;
+}
+function fields(obj, list) { return el('div', { class: 'grid' }, ...list.map(f => field(obj, f))); }
+function box(title, sub, ...kids) { return el('div', { class: 'box' }, title ? el('h3', {}, title) : null, sub ? el('p', { class: 'sub' }, sub) : null, ...kids); }
+
+/* generic list editor */
+function listEditor(arr, opt) {
+  const wrap = el('div', {}), list = el('div', { class: 'list' });
+  const draw = (openIdx) => {
+    list.replaceChildren();
+    if (!arr.length) list.append(el('div', { class: 'empty' }, opt.empty || 'Nothing here yet.'));
+    arr.forEach((it, i) => {
+      const body = el('div', { class: 'item-b' });
+      const item = el('div', { class: 'item' + (opt.cardClass ? ' ' + opt.cardClass : '') + (i === openIdx ? ' open' : '') });
+      const mini = opt.thumb && opt.thumb(it);
+      const head = el('div', { class: 'item-h', onclick: e => { if (e.target.closest('.acts')) return; item.classList.toggle('open'); if (item.classList.contains('open') && !body.childElementCount) body.append(opt.render(it, () => draw(i))); } },
+        mini ? (isVideo(mini) ? el('video', { class: 'mini', src: '/' + mini, muted: true, preload: 'metadata' }) : el('img', { class: 'mini', src: /^https?:/.test(mini) ? mini : '/' + mini, alt: '' })) : null,
+        el('div', { class: 't' }, opt.title(it, i) || '(untitled)', opt.subtitle ? el('small', {}, opt.subtitle(it)) : null),
+        el('div', { class: 'acts' },
+          el('button', { type: 'button', class: 'btn icon sm', title: 'Move up', 'aria-label': 'Move up', disabled: i === 0, onclick: () => { [arr[i - 1], arr[i]] = [arr[i], arr[i - 1]]; markDirty(); draw(); } }, svg('a-up')),
+          el('button', { type: 'button', class: 'btn icon sm', title: 'Move down', 'aria-label': 'Move down', disabled: i === arr.length - 1, onclick: () => { [arr[i + 1], arr[i]] = [arr[i], arr[i + 1]]; markDirty(); draw(); } }, svg('a-down')),
+          opt.noDuplicate ? null : el('button', { type: 'button', class: 'btn icon sm', title: 'Duplicate', 'aria-label': 'Duplicate', onclick: () => { const c = clone(it); opt.onDuplicate && opt.onDuplicate(c); arr.splice(i + 1, 0, c); markDirty(); draw(i + 1); } }, svg('a-copy')),
+          el('button', { type: 'button', class: 'btn icon sm danger', title: 'Delete', 'aria-label': 'Delete', onclick: () => { if (confirm(`Delete "${opt.title(it, i) || 'this item'}"?`)) { arr.splice(i, 1); markDirty(); draw(); } } }, svg('a-trash'))),
+        svg('a-down', 'i chev'));
+      item.append(head, body);
+      if (i === openIdx) body.append(opt.render(it, () => draw(i)));
+      list.append(item);
+    });
+  };
+  const foot = el('div', { class: 'list-foot' }, el('button', { type: 'button', class: 'btn sm', onclick: () => { arr.push(opt.make()); markDirty(); draw(arr.length - 1); } }, svg('a-plus'), opt.addLabel || 'Add'), ...(opt.extraButtons ? opt.extraButtons(arr, draw) : []));
+  app(wrap, list, foot); draw(); wrap._redraw = draw; return wrap;
+}
+
+/* ---------- portfolio item editor ---------- */
+function workItemFields(it, redraw) {
+  return el('div', {}, fields(it, [
+    { key: 'src', label: 'Poster or video', type: 'media', posterKey: 'poster', typeKey: 'type', help: 'Upload an image (jpg, png, webp) or a video (mp4). A cover frame is made automatically for videos.', onChange: redraw },
+    { key: 'title', label: 'Title (client or project)' }, { key: 'subtitle', label: 'Subtitle' },
+    { key: 'tag', label: 'Tag (optional)', placeholder: 'e.g. Spec ad, 3D, Logo' },
+    { key: 'shape', label: 'Shape', type: 'select', options: [['auto', 'Auto'], ['vertical', 'Vertical 9:16 (reels)'], ['horizontal', 'Horizontal 16:9'], ['square', 'Square 1:1']] },
+    { key: 'size', label: 'Size in grid', type: 'select', options: [['normal', 'Normal'], ['big', 'Big (bento layout)'], ['wide', 'Wide (bento layout)']] },
+  ]), it.type === 'video' ? el('div', { style: 'margin-top:14px' }, fields(it, [{ key: 'poster', label: 'Video cover image', type: 'media', accept: 'image', help: 'Shown before the video plays.' }])) : null);
+}
+const newItem = () => ({ type: 'image', src: '', poster: '', title: '', subtitle: '', tag: '', shape: 'auto', size: 'normal' });
+const RESERVED = ['home', 'me', 'portfolio', 'services', 'clients', 'about', 'contact', 'intro', 'drawer', 'crafts', 'jump'];
+const slug = s => (String(s || '').toLowerCase().normalize('NFKD').replace(/[^\w]+/g, '-').replace(/^-+|-+$/g, '') || 'section');
+function uniqueId(base, secs, self) { let id = slug(base); if (RESERVED.includes(id)) id = 'work-' + id; let n = 1, out = id; while (secs.some(s => s !== self && s.id === out)) out = id + '-' + (++n); return out; }
+
+function bulkAdd(arr, draw) {
+  const inp = el('input', { type: 'file', accept: 'image/*,video/*', multiple: true, hidden: true });
+  const btn = el('button', { type: 'button', class: 'btn sm', onclick: () => inp.click() }, svg('a-up2'), 'Upload many at once');
+  inp.onchange = async () => {
+    const files = [...inp.files]; let n = 0;
+    for (const fl of files) {
+      btn.lastChild.textContent = `Uploading ${++n} of ${files.length}…`;
+      try { const r = await uploadWithPoster(fl); arr.push({ ...newItem(), type: isVideo(r.src) ? 'video' : 'image', src: r.src, poster: r.poster, title: fl.name.replace(/\.\w+$/, '').replace(/[-_]+/g, ' ') }); markDirty(); draw(); } catch (e) { toast(e.message, true); }
+    }
+    btn.lastChild.textContent = 'Upload many at once'; inp.value = ''; toast(`Added ${files.length} file${files.length > 1 ? 's' : ''}. Remember to save.`);
+  };
+  return [btn, inp];
+}
+
+/* ---------- panes ---------- */
+const PANES = {
+  site: { title: 'Site & profile', render: () => [
+    box('Google & link previews (SEO)', 'What Google, LinkedIn, WhatsApp and Facebook show for your site. Keep the title under 60 characters and the description under 155.', fields(C.seo, [
+      { key: 'title', label: 'Page title (Google headline)', full: true, help: 'Put your main keyword first, e.g. "Freelance Video Editor & Graphic Designer".' },
+      { key: 'description', label: 'Description (Google snippet)', type: 'textarea', rows: 3 },
+      { key: 'siteUrl', label: 'Website address once it is online', placeholder: 'https://tanjidtheartist.com', help: 'Used for Google, the sitemap and link previews. Leave empty while testing on localhost.' },
+      { key: 'siteName', label: 'Site name', placeholder: 'tanjid the artist' },
+      { key: 'ogImage', label: 'Link preview image (1200 × 630)', type: 'media', accept: 'image', help: 'Shown when the link is shared on LinkedIn, WhatsApp, Facebook or X.' },
+      { key: 'areaServed', label: 'Countries / regions you work with (for Google)', type: 'tags' },
+    ])),
+    box('Brand name in the menu', 'Shown top-left as "tanjid the artist". The middle word is styled in serif.', fields(C.brand, [{ key: 'first', label: 'First word' }, { key: 'mid', label: 'Middle word' }, { key: 'last', label: 'Last word' }, { key: 'cta', label: 'Menu button text' }])),
+    box('Opening animation', null, fields(C.intro, [{ key: 'enabled', label: 'Show the intro animation', type: 'bool', defaultTrue: true }, { key: 'text', label: 'Welcome text', full: true }])),
+    box('Profile', 'Used in the showreel bar, the photo card and About.', fields(C.profile, [{ key: 'name', label: 'Name' }, { key: 'role', label: 'Role' }, { key: 'location', label: 'Location' }, { key: 'status', label: 'Availability', placeholder: 'Available for projects' },
+      { key: 'photo', label: 'Main photo', type: 'media', accept: 'image', clearable: false }, { key: 'avatar', label: 'Small avatar', type: 'media', accept: 'image', clearable: false }])),
+  ] },
+  hero: { title: 'Hero showreel', render: () => [
+    box('Showreel video', 'The full-screen video at the top. Use an MP4 (H.264). Around 1080p and under 30 MB loads well.', fields(C.hero, [
+      { key: 'video', label: 'Video', type: 'media', accept: 'video', posterKey: 'poster', clearable: false }, { key: 'poster', label: 'Cover image', type: 'media', accept: 'image' },
+      { key: 'videoMobile', label: 'Lighter video for phones (optional, ~720p)', type: 'media', accept: 'video', help: 'Phones load this one instead, so the site opens faster on mobile data.' },
+      { key: 'autoplay', label: 'Start the showreel automatically when the site opens (with sound if the browser allows)', type: 'bool', defaultTrue: true, full: true },
+      { key: 'label', label: 'Small label (top-left)' }, { key: 'title', label: 'Play button title' }, { key: 'subtitle', label: 'Play button subtitle', full: true }])),
+  ] },
+  spotlight: { title: 'Name & featured cards', render: () => [
+    box('Big name', 'The black-to-red gradient name under the showreel.', fields(C.spotlight, [{ key: 'wordFirst', label: 'First word' }, { key: 'wordLast', label: 'Second word' },
+      { key: 'subBold', label: 'Line: bold part' }, { key: 'subRest', label: 'Line: middle' }, { key: 'subAccent', label: 'Line: red serif ending' }, { key: 'locationLine', label: 'Location line' },
+      { key: 'primaryCta', label: 'Main button' }, { key: 'secondaryCta', label: 'Second button (opens WhatsApp)' }, { key: 'tags', label: 'Floating tags (up to 4)', type: 'tags' }])),
+    box('Fanned work cards', 'Up to 6 cards fan out around your photo. Half go left, half go right.', listEditor(C.spotlight.cards, { title: c => c.title, subtitle: c => c.subtitle, thumb: c => c.image, addLabel: 'Add card', make: () => ({ image: '', title: '', subtitle: '' }),
+      render: (c, redraw) => fields(c, [{ key: 'image', label: 'Image', type: 'media', accept: 'image', onChange: redraw }, { key: 'title', label: 'Title' }, { key: 'subtitle', label: 'Subtitle' }]) })),
+  ] },
+  portfolio: { title: 'Portfolio', render: () => {
+    const secs = C.portfolio.sections;
+    return [
+      box('Section heading', null, fields(C.portfolio, [{ key: 'label', label: 'Small label' }, { key: 'title', label: 'Title' }, { key: 'accent', label: 'Red serif words' }, { key: 'lede', label: 'Intro text', type: 'textarea', rows: 3 }])),
+      box('Work sections', 'Graphic design, Video editing, Motion design, AI work — add new sections, rename, reorder or delete them. Open a section to add posters and videos.',
+        listEditor(secs, { cardClass: 'sec-card', title: s => s.title, subtitle: s => `${(s.items || []).length} items · ${s.layout}${s.visible === false ? ' · hidden' : ''}`, addLabel: 'Add new section', empty: 'No sections. Add one to show work.',
+          make: () => ({ id: uniqueId('new-section', secs), title: 'New section', icon: 'spark', count: '', description: '', layout: 'grid', visible: true, moreLabel: '', moreUrl: '', tools: [], items: [] }),
+          onDuplicate: c => { c.title += ' copy'; c.id = uniqueId(c.title, secs); },
+          render: (s, redraw) => el('div', {},
+            fields(s, [
+              { key: 'title', label: 'Section name', onChange: v => { s.id = uniqueId(v, secs, s); } },
+              { key: 'icon', label: 'Icon', type: 'select', options: ICONS },
+              { key: 'layout', label: 'Layout', type: 'select', options: [['masonry', 'Poster wall (masonry)'], ['reels', 'Reels row + wide videos'], ['bento', 'Bento grid'], ['feature', 'One big + small grid'], ['grid', 'Simple 3-column grid']], help: 'Re-open the site after saving to see the new layout.' },
+              { key: 'count', label: 'Count label (optional)', placeholder: 'Leave empty to count automatically' },
+              { key: 'description', label: 'Description', type: 'textarea', rows: 2 },
+              { key: 'moreLabel', label: '"See more" button text', placeholder: 'e.g. More on Behance' }, { key: 'moreUrl', label: '"See more" link (e.g. your Behance)' },
+              { key: 'limit', label: 'Show only this many items', placeholder: 'Empty = show all', help: 'The rest stay saved here but are hidden on the site.' },
+              { key: 'morePos', label: '"Show more" tile position', placeholder: 'e.g. 7', help: 'Needs a limit and a link. Works with Poster wall and 3-column grid.' },
+              { key: 'moreTileLabel', label: '"Show more" tile text', placeholder: 'Show more' },
+              { key: 'tools', label: 'Tools shown under the work', type: 'tags' },
+              { key: 'visible', label: 'Show this section on the website', type: 'bool', defaultTrue: true },
+            ]),
+            el('h3', { style: 'margin:22px 0 4px;font-size:15px' }, 'Posters & videos'),
+            el('p', { class: 'sub', style: 'color:var(--ink2);font-size:13.5px;margin:0 0 12px' }, 'Drag a file onto an item, or use "Upload many at once" to add a batch.'),
+            listEditor(s.items, { title: it => it.title, subtitle: it => (it.type === 'video' ? 'Video' : 'Image') + (it.subtitle ? ' · ' + it.subtitle : ''), thumb: it => it.type === 'video' ? (it.poster || it.src) : it.src, addLabel: 'Add one item', make: newItem, render: (it, r2) => workItemFields(it, r2), extraButtons: bulkAdd, empty: 'No work yet. Upload posters or videos.' }))
+        })),
+    ];
+  } },
+  services: { title: 'Services', render: () => [
+    box('Heading', null, fields(C.services, [{ key: 'label', label: 'Small label' }, { key: 'title', label: 'Title' }, { key: 'accent', label: 'Red serif words' }, { key: 'lede', label: 'Intro text', type: 'textarea', rows: 3 }])),
+    box('Services', 'The featured one gets the large red card with bullet points.', listEditor(C.services.items, { title: s => s.title, subtitle: s => s.featured ? 'Featured' : '', addLabel: 'Add service', make: () => ({ icon: 'spark', title: 'New service', text: '', featured: false, bullets: [] }),
+      render: s => fields(s, [{ key: 'title', label: 'Title' }, { key: 'icon', label: 'Icon', type: 'select', options: ICONS }, { key: 'text', label: 'Description', type: 'textarea', rows: 3 }, { key: 'featured', label: 'Featured (large card)', type: 'bool' }, { key: 'bullets', label: 'Bullet points (featured card)', type: 'tags' }]) })),
+    box('How we work (steps)', null, listEditor(C.services.steps, { title: s => s.title, addLabel: 'Add step', make: () => ({ title: 'New step', text: '' }), render: s => fields(s, [{ key: 'title', label: 'Step' }, { key: 'text', label: 'Text' }]) })),
+  ] },
+  clients: { title: 'Clients', render: () => [
+    box('Heading', null, fields(C.clients, [{ key: 'label', label: 'Small label' }, { key: 'title', label: 'Title' }, { key: 'accent', label: 'Red serif words' }, { key: 'lede', label: 'Intro text', type: 'textarea', rows: 3 }])),
+    box('Client logos', 'Upload a transparent PNG or SVG. Without a logo the name is shown as text.', listEditor(C.clients.logos, { title: l => l.name, thumb: l => l.logo, addLabel: 'Add client', make: () => ({ logo: '', name: '', subtitle: '' }),
+      render: (l, redraw) => fields(l, [{ key: 'logo', label: 'Logo', type: 'media', accept: 'image', onChange: redraw }, { key: 'name', label: 'Client name' }, { key: 'subtitle', label: 'Small text under a text-only name' }]) })),
+    box('Testimonials', 'Hidden on the site while the list is empty.', listEditor(C.clients.quotes, { title: q => q.name, subtitle: q => q.role, thumb: q => q.photo, addLabel: 'Add testimonial', make: () => ({ quote: '', name: '', role: '', photo: '' }),
+      render: (q, redraw) => fields(q, [{ key: 'quote', label: 'Quote', type: 'textarea' }, { key: 'name', label: 'Name' }, { key: 'role', label: 'Role & company' }, { key: 'photo', label: 'Photo (optional)', type: 'media', accept: 'image', onChange: redraw }]) })),
+  ] },
+  about: { title: 'About', render: () => [
+    box('About text', 'Leave an empty line between paragraphs.', fields(C.about, [{ key: 'label', label: 'Small label' }, { key: 'title', label: 'Title' }, { key: 'accent', label: 'Red serif words' }, { key: 'bio', label: 'Bio', type: 'textarea', rows: 9 }, { key: 'tools', label: 'Tools', type: 'tags' }])),
+    box('Experience timeline', null, listEditor(C.about.timeline, { title: t => t.title, subtitle: t => t.time, addLabel: 'Add entry', make: () => ({ time: '', title: '', role: '' }), render: t => fields(t, [{ key: 'time', label: 'Dates', placeholder: 'Jan 2026 – now' }, { key: 'title', label: 'Company / place' }, { key: 'role', label: 'Role', full: true }]) })),
+  ] },
+  contact: { title: 'Contact', render: () => [
+    box('Contact section', null, fields(C.contact, [{ key: 'title', label: 'Title' }, { key: 'accent', label: 'Red serif words' }, { key: 'lede', label: 'Intro text', type: 'textarea', rows: 3 },
+      { key: 'email', label: 'Email (form messages go here)' }, { key: 'whatsapp', label: 'WhatsApp number', help: 'With country code, e.g. +880 1862-325906. Used by the WhatsApp buttons.' }])),
+    box('Contact cards', 'The clickable rows next to the form.', listEditor(C.contact.channels, { title: c => c.label, subtitle: c => c.value, addLabel: 'Add contact card', make: () => ({ icon: 'globe', label: '', value: '', url: '' }),
+      render: c => fields(c, [{ key: 'label', label: 'Label' }, { key: 'value', label: 'Shown text' }, { key: 'url', label: 'Link', placeholder: 'mailto:… or https://…' }, { key: 'icon', label: 'Icon', type: 'select', options: [...ICONS, 'in', 'be', 'yt', 'fb', 'ig', 'tg', 'x2'] }]) })),
+    box('Form options', null, fields(C.contact, [{ key: 'needs', label: '"What do you need?" choices', type: 'tags' }, { key: 'budgets', label: 'Budget choices', type: 'tags' }])),
+    box('Message Tanjid button', 'The round mascot button, the "Message Tanjid" pill and the greeting pop-up in the bottom-right corner. All of them open WhatsApp with your number above.', fields(C.assistant, [
+      { key: 'enabled', label: 'Show the button and the pop-up', type: 'bool', defaultTrue: true },
+      { key: 'label', label: 'Button name', placeholder: 'Message Tanjid' },
+      { key: 'greeting', label: 'Pop-up greeting', type: 'textarea', rows: 2, placeholder: 'Hi there! Planning a project? Message me on WhatsApp and I’ll reply within a few hours.' },
+      { key: 'waText', label: 'Message pre-filled in WhatsApp', placeholder: "Hi Tanjid! I found you on your website and I'd like to talk about a project.", full: true },
+      { key: 'mascot', label: 'Mascot (round button)', type: 'media', accept: 'image', clearable: false, help: 'A transparent PNG/WebP works best.' },
+      { key: 'avatar', label: 'Mascot face (greeting pop-up)', type: 'media', accept: 'image', clearable: false },
+    ])),
+  ] },
+  socials: { title: 'Social links', render: () => [
+    box('Social media', 'Shown in the showreel bar, the contact section and the footer. Empty links are hidden.', listEditor(C.socials, { title: s => (NETWORKS.find(n => n[0] === s.network) || [, s.network])[1], subtitle: s => s.url || 'empty — hidden', addLabel: 'Add social link', noDuplicate: true, make: () => ({ network: 'website', url: '' }),
+      render: (s, redraw) => fields(s, [{ key: 'network', label: 'Network', type: 'select', options: NETWORKS, onChange: redraw }, { key: 'url', label: 'Link', placeholder: 'https://…' }]) })),
+  ] },
+  footer: { title: 'Footer', render: () => [
+    box('Footer logo', 'With a logo, it replaces the big name text at the bottom of the site.', fields(C.footer, [{ key: 'logo', label: 'Logo (PNG or SVG)', type: 'media', accept: 'image' }, { key: 'giantText', label: 'Big text (when there is no logo)', full: true }])),
+    box('Footer text', null, fields(C.footer, [{ key: 'copyright', label: 'Copyright' }, { key: 'tagline', label: 'Tagline' }, { key: 'showSocials', label: 'Show social icons', type: 'bool', defaultTrue: true }])),
+    box('Footer links', null, listEditor(C.footer.links, { title: l => l.label, subtitle: l => l.url, addLabel: 'Add link', make: () => ({ label: '', url: '' }), render: l => fields(l, [{ key: 'label', label: 'Text' }, { key: 'url', label: 'Link', placeholder: '#contact or https://…' }]) })),
+  ] },
+  settings: { title: 'Settings', render: () => {
+    const cur = el('input', { type: 'password', autocomplete: 'current-password' }), nw = el('input', { type: 'password', autocomplete: 'new-password' });
+    const list = el('div', { class: 'backups' }, el('div', {}, el('span', {}, 'Loading…')));
+    api('/api/backups').then(b => list.replaceChildren(...(b.length ? b.slice(0, 25).map(x => el('div', {}, el('span', {}, x.name.replace(/^content-|\.json$/g, '').replace(/T(\d\d)-(\d\d)-(\d\d)-\d+Z/, ' $1:$2:$3 UTC')), el('button', { class: 'btn sm', onclick: async () => { if (!confirm('Replace the current content with this backup? The current version is backed up first.')) return; try { await api('/api/restore', { method: 'POST', body: JSON.stringify({ name: x.name }) }); await load(); toast('Backup restored'); } catch (e) { toast(e.message, true); } } }, 'Restore'))) : [el('div', {}, el('span', {}, 'No backups yet. One is made every time you save.'))]))).catch(() => {});
+    return [
+      box('Change password', null, el('div', { class: 'grid' }, el('div', { class: 'f' }, el('label', {}, 'Current password'), cur), el('div', { class: 'f' }, el('label', {}, 'New password'), nw)),
+        el('div', { style: 'margin-top:14px' }, el('button', { class: 'btn', onclick: async () => { try { await api('/api/password', { method: 'POST', body: JSON.stringify({ current: cur.value, password: nw.value }) }); cur.value = nw.value = ''; toast('Password changed'); } catch (e) { toast(e.message, true); } } }, 'Change password'))),
+      box('Backups', 'Every save keeps the previous version. The last 40 are kept.', list),
+      box('Export / import', 'Download all content as a file, or load one back.', el('div', { class: 'list-foot' },
+        el('button', { class: 'btn sm', onclick: () => { const a = el('a', { href: URL.createObjectURL(new Blob([JSON.stringify(C, null, 2)], { type: 'application/json' })), download: 'content.json' }); a.click(); } }, 'Download content.json'),
+        el('label', { class: 'btn sm' }, 'Load a content.json', el('input', { type: 'file', accept: 'application/json,.json', hidden: true, onchange: async e => { try { const d = JSON.parse(await e.target.files[0].text()); if (!d.portfolio || !d.profile) throw new Error('This file does not look like site content.'); C = d; markDirty(); renderPane(); toast('Loaded. Save to apply.'); } catch (er) { toast(er.message, true); } } })))),
+    ];
+  } },
+};
+
+/* ---------- media library ---------- */
+let libPick = null;
+async function openLibrary(onPick) {
+  libPick = onPick; const lib = $('#lib'); lib.replaceChildren(el('h4', {}, 'Loading…')); $('#libDlg').showModal();
+  await drawLibrary();
+}
+function usedAssets() { const s = new Set(); const walk = o => { if (typeof o === 'string') { if (/^(uploads|work|logos)\/|\.(webp|png|jpe?g|svg|gif|mp4|webm|mov)$/i.test(o) && !/^https?:/.test(o)) s.add(o); } else if (o && typeof o === 'object') Object.values(o).forEach(walk); }; walk(C); return [...s]; }
+async function drawLibrary() {
+  const lib = $('#lib');
+  let ups = []; try { ups = await api('/api/uploads'); } catch {}
+  const used = usedAssets().filter(p => !p.startsWith('uploads/'));
+  const card = (p, del) => el('figure', {}, el('div', { class: 'pv', title: 'Use this file', onclick: () => { libPick && libPick(p); $('#libDlg').close(); } }, isVideo(p) ? el('video', { src: '/' + p, muted: true, preload: 'metadata' }) : el('img', { src: '/' + p, alt: '', loading: 'lazy' })),
+    el('figcaption', {}, el('span', { title: p }, p.split('/').pop()), del ? el('button', { class: 'btn icon sm danger', 'aria-label': 'Delete file', onclick: async () => { if (usedAssets().includes(p) && !confirm('This file is used on the site. Delete it anyway?')) return; if (!del || !confirm('Delete ' + p + ' from the server?')) return; try { await api('/api/upload?path=' + encodeURIComponent(p), { method: 'DELETE' }); drawLibrary(); toast('Deleted'); } catch (e) { toast(e.message, true); } } }, svg('a-trash')) : null));
+  lib.replaceChildren(el('h4', {}, 'Your uploads'), ...(ups.length ? ups.map(u => card(u.path, true)) : [el('div', { class: 'empty', style: 'grid-column:1/-1' }, 'No uploads yet.')]), el('h4', {}, 'Files already on the site'), ...used.map(p => card(p, false)));
+}
+$('#libClose').onclick = () => $('#libDlg').close();
+$('#libUpload').onchange = async e => { for (const f of e.target.files) { try { await uploadWithPoster(f); } catch (er) { toast(er.message, true); } } e.target.value = ''; drawLibrary(); toast('Uploaded'); };
+
+/* ---------- shell ---------- */
+function renderTabs() { $('#tabs').replaceChildren(...Object.entries(PANES).map(([k, p]) => el('button', { class: 'tab', 'aria-current': k === current, onclick: () => { current = k; renderTabs(); renderPane(); $('#side').classList.remove('open'); scrollTo(0, 0); } }, p.title))); }
+function renderPane() { const p = PANES[current]; $('#paneTitle').textContent = p.title; $('#pane').replaceChildren(...p.render()); }
+function ensureShape() {
+  const d = { seo: {}, brand: {}, intro: {}, hero: {}, profile: {}, spotlight: { cards: [], tags: [] }, portfolio: { sections: [] }, services: { items: [], steps: [] }, clients: { logos: [], quotes: [] }, about: { timeline: [], tools: [] }, contact: { channels: [], needs: [], budgets: [] }, assistant: { enabled: true, label: 'Message Tanjid', greeting: 'Hi there! Planning a project? I can help you scope it in about two minutes.', opener: 'Hi there 👋 What are you dreaming up?', avatar: 'mascot-face.webp', head: 'mascot-face.webp', mascot: 'mascot.webp', services: ['Video editing', 'Reels & Shorts', 'Motion graphics', 'Posters & social design', 'Brand identity', 'AI video', 'Something else'], timelines: ['As soon as possible', 'Within 1–2 weeks', 'This month', "I'm flexible"] }, socials: [], footer: { links: [] } };
+  for (const [k, v] of Object.entries(d)) { if (C[k] == null) C[k] = clone(v); else if (!Array.isArray(v)) for (const [k2, v2] of Object.entries(v)) if (C[k][k2] == null) C[k][k2] = clone(v2); }
+  C.portfolio.sections.forEach(s => { s.items ||= []; s.tools ||= []; if (!s.id) s.id = uniqueId(s.title, C.portfolio.sections, s); });
+}
+async function load() { C = await api('/api/content'); ensureShape(); markClean(); renderTabs(); renderPane(); }
+$('#save').onclick = async () => {
+  const ids = new Set(); for (const s of C.portfolio.sections) { if (!s.id || ids.has(s.id) || RESERVED.includes(s.id)) s.id = uniqueId(s.title, C.portfolio.sections, s); ids.add(s.id); }
+  $('#save').disabled = true; $('#save').textContent = 'Saving…';
+  try { await api('/api/content', { method: 'PUT', body: JSON.stringify(C) }); markClean(); toast('Saved. Your website is updated.'); } catch (e) { if (e.message !== 'auth') toast(e.message, true); $('#save').disabled = false; }
+  $('#save').textContent = 'Save changes';
+};
+addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key === 's') { e.preventDefault(); if (dirty) $('#save').click(); } });
+$('#menuToggle').onclick = () => $('#side').classList.toggle('open');
+$('#logout').onclick = async () => { if (dirty && !confirm('You have unsaved changes. Log out anyway?')) return; await api('/api/logout', { method: 'POST' }).catch(() => {}); token = ''; localStorage.removeItem('tta_token'); dirty = false; showLogin(); };
+
+/* ---------- login ---------- */
+let setupMode = false;
+function showLogin(msg) { $('#app').classList.remove('on'); $('#login').hidden = false; $('#loginMsg').textContent = msg || ''; $('#pw').focus(); }
+async function start() {
+  let st; try { st = await fetch('/api/status', { headers: token ? { Authorization: 'Bearer ' + token } : {} }).then(r => r.json()); } catch { $('#login').hidden = false; $('#loginMsg').textContent = 'Cannot reach the server. Start it with "node server.js" and open http://localhost:8000/admin.'; return; }
+  if (st.readOnly) { $('#login').hidden = false; $('#loginForm').innerHTML = '<h1>tanjid <em>the</em> artist</h1><p>This is the live website, so editing is switched off here.</p><p>Edit on your computer at <b>http://localhost:8000/admin</b>, then upload the changed <b>data/content.json</b> (and any new files in <b>public/uploads</b>) to GitHub. The live site updates by itself in about a minute.</p><a class="btn fire" href="/">Open the website</a>'; return; }
+  if (st.authed) { $('#login').hidden = true; $('#app').classList.add('on'); return load(); }
+  setupMode = !st.hasPassword;
+  $('#loginHint').textContent = setupMode ? 'Welcome! Choose a password for your admin panel (at least 6 characters).' : 'Log in to edit your website.';
+  $('#pw2Wrap').hidden = !setupMode; $('#loginBtn').textContent = setupMode ? 'Set password & open admin' : 'Log in';
+  $('#pw').autocomplete = setupMode ? 'new-password' : 'current-password';
+  showLogin();
+}
+$('#loginForm').onsubmit = async e => {
+  e.preventDefault(); const pw = $('#pw').value;
+  if (setupMode && pw !== $('#pw2').value) { $('#loginMsg').textContent = 'The two passwords are different.'; return; }
+  try { const r = await api(setupMode ? '/api/setup' : '/api/login', { method: 'POST', body: JSON.stringify({ password: pw }) }); token = r.token; localStorage.setItem('tta_token', token); $('#pw').value = $('#pw2').value = ''; $('#login').hidden = true; $('#app').classList.add('on'); await load(); }
+  catch (er) { $('#loginMsg').textContent = er.message; }
+};
+start();
+})();
+</script>
+</body>
+</html>
