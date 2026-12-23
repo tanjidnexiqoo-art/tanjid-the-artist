@@ -413,7 +413,7 @@ const PANES = {
   ] },
   about: { title: 'About', render: () => [
     box('About text', 'Leave an empty line between paragraphs.', fields(C.about, [{ key: 'label', label: 'Small label' }, { key: 'title', label: 'Title' }, { key: 'accent', label: 'Red serif words' }, { key: 'bio', label: 'Bio', type: 'textarea', rows: 9 }, { key: 'tools', label: 'Tools', type: 'tags' }])),
-    box('Experience timeline', null, listEditor(C.about.timeline, { title: t => t.title, subtitle: t => t.time, addLabel: 'Add entry', make: () => ({ time: '', title: '', role: '' }), render: t => fields(t, [{ key: 'time', label: 'Dates', placeholder: 'Jan 2026 – now' }, { key: 'title', label: 'Company / place' }, { key: 'role', label: 'Role', full: true }]) })),
+    box('Career journey (the road)', 'Each entry is a stop on the road, in this order: first one left, next one right, and so on.', listEditor(C.about.timeline, { title: t => t.title, subtitle: t => t.time, thumb: t => t.logo, addLabel: 'Add stop', make: () => ({ time: '', title: '', role: '', logo: '' }), render: (t, redraw) => fields(t, [{ key: 'logo', label: 'Logo (optional)', type: 'media', accept: 'image', help: 'Without a logo the first letter is shown.', onChange: redraw }, { key: 'time', label: 'Dates', placeholder: 'Jan 2026 – now' }, { key: 'title', label: 'Company / place' }, { key: 'role', label: 'Role', full: true }]) })),
   ] },
   contact: { title: 'Contact', render: () => [
     box('Contact section', null, fields(C.contact, [{ key: 'title', label: 'Title' }, { key: 'accent', label: 'Red serif words' }, { key: 'lede', label: 'Intro text', type: 'textarea', rows: 3 },

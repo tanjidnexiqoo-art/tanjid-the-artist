@@ -147,6 +147,70 @@ function init(C) {
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .04});
   d.querySelectorAll('.page').forEach(s => io.observe(s));
 
+  // About: the photo lands, then a road is drawn out from under it (trim path) — left, right, left… —
+  // and each workplace appears when the road reaches it. It only draws as far as the visitor has scrolled.
+  { const box = $('abx'), photo = $('abportrait'), me = $('rdme'), svgEl = $('road');
+    const stops = box ? [...box.querySelectorAll('.stop')] : [];
+    if (box && !stops.length) { svgEl.remove(); me.remove(); }
+    else if (box) {
+      const [track, base, line] = svgEl.querySelectorAll('path');
+      let len = 0, at = [], cur = 0, hold = 0, prev = 0, running = false, go = false;
+      const pos = el => { let x = 0, y = 0, n = el; while (n && n !== box) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; } return {x, y, w: el.offsetWidth, h: el.offsetHeight}; };
+      const build = () => {
+        const w = box.clientWidth, cs = getComputedStyle(box), pl = parseFloat(cs.paddingLeft), iw = w - pl - parseFloat(cs.paddingRight), phone = innerWidth <= 700;
+        const p = pos(photo), pts = [[p.x + p.w / 2, p.y + p.h - 30]];
+        stops.forEach((s, i) => { const r = pos(s); pts.push([pl + iw * (i % 2 ? (phone ? 1 : .63) : (phone ? 0 : .37)) + (phone ? (i % 2 ? -22 : 22) : 0), r.y + r.h / 2]); });
+        box.style.setProperty('--rw', phone ? 20 : 30);
+        const frac = len ? cur / len : 0; let dd = `M${pts[0]}`; at = [];
+        for (let i = 1; i < pts.length; i++) {
+          const [x0, y0] = pts[i - 1], [x1, y1] = pts[i];
+          if (phone) { // straight down past the text, then across in the gap between two stops
+            const r = 24, s = Math.sign(x1 - x0), r0 = pos(stops[i - 1]).y, gap = i === 1 ? 76 : 76, ym = r0 - gap / 2;
+            dd += ` V${ym - r} Q${x0} ${ym} ${x0 + s * r} ${ym} H${x1 - s * r} Q${x1} ${ym} ${x1} ${ym + r} V${y1}`;
+          } else { const k = (y1 - y0) * .62; dd += ` C${x0} ${y0 + k} ${x1} ${y1 - k} ${x1} ${y1}`; }
+          track.setAttribute('d', dd); at.push(track.getTotalLength());
+        }
+        [track, base, line].forEach(q => q.setAttribute('d', dd));
+        len = track.getTotalLength(); cur = frac * len; paint();
+      };
+      const paint = () => {
+        base.style.strokeDasharray = `${cur} ${len + 60}`; base.style.visibility = cur > 1 ? '' : 'hidden';
+        let dash = '', n = 0; while (n + 26 < cur) { dash += '12 14 '; n += 26; }
+        line.style.strokeDasharray = `${dash}${Math.min(12, cur - n)} ${len + 60}`; line.style.visibility = cur > 1 ? '' : 'hidden';
+        const q = base.getPointAtLength(cur); me.style.transform = `translate(${q.x}px,${q.y}px)`;
+        me.classList.toggle('on', cur > 60);
+        at.forEach((l, i) => { if (cur >= l - 1) stops[i].classList.add('on'); });
+      };
+      const reach = () => { // how far down the road the visitor can currently see
+        const y = innerHeight * .95 - box.getBoundingClientRect().top; let lo = 0, hi = len;
+        if (base.getPointAtLength(len).y <= y) return len;
+        for (let i = 0; i < 14; i++) { const m = (lo + hi) / 2; base.getPointAtLength(m).y <= y ? lo = m : hi = m; }
+        return lo;
+      };
+      const step = ts => {
+        const dt = Math.min(50, ts - prev) / 1000; prev = ts;
+        const goal = reach();
+        if (ts >= hold && cur < goal) {
+          const next = at.find(l => l > cur + .5) ?? len, speed = 560 + Math.max(0, goal - cur - 700) * 1.6;
+          cur = Math.min(goal, cur + speed * dt, next);
+          if (cur === next) hold = ts + 420; // pause a beat at each workplace
+          paint();
+        }
+        if (cur < goal || ts < hold) requestAnimationFrame(step); else running = false;
+      };
+      const wake = () => { if (go && !running && cur < len) { running = true; prev = performance.now(); requestAnimationFrame(step); } };
+      build();
+      new ResizeObserver(build).observe(box);
+      if (reduce) { cur = len; paint(); }
+      else {
+        box.classList.add('anim');
+        const see = new IntersectionObserver(es => { if (!es.some(e => e.isIntersecting)) return; see.disconnect(); box.classList.add('seen'); setTimeout(() => { go = true; wake(); }, 950); }, {threshold: .2});
+        see.observe(photo);
+        addEventListener('scroll', wake, {passive: true});
+      }
+    }
+  }
+
   // active nav, jump bar, WhatsApp button
   function spy(sel) { const links = [...d.querySelectorAll(sel)], secs = links.map(a => d.querySelector(a.getAttribute('href')));
     return () => { let k = -1; secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < innerHeight * .45) k = i; }); links.forEach((l, i) => l.setAttribute('aria-current', i === k)); }; }

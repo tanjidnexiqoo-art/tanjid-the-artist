@@ -920,6 +920,59 @@ body.chat-open .ask-pill{opacity:0;pointer-events:none;transition-delay:0s}
   .reelhero{position:relative;z-index:2}
   #me.hero{margin-top:14px!important;border-radius:var(--r-lg) var(--r-lg) 0 0}
 }
+
+/* ===== About: photo first, then the career drawn as a road ===== */
+.abx{position:relative}
+.abx-top{display:grid;grid-template-columns:minmax(0,1fr) clamp(280px,27vw,372px) minmax(0,1fr);gap:clamp(28px,4vw,60px);align-items:center;position:relative;z-index:2}
+.abx-head .h2{font-size:clamp(32px,3.3vw,50px);line-height:1.04}
+.abx-bio .lede{font-size:17px;line-height:1.6}.abx-bio .lede+.lede{margin-top:14px}
+.road{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
+.road path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.rd-track{stroke:rgba(20,7,7,.07);stroke-width:var(--rw,30)}
+.rd-base{stroke:#2A0B0A;stroke-width:var(--rw,30)}
+.road .rd-line{stroke:#E7B5AC;stroke-width:2.5;stroke-linecap:butt}
+.journey{list-style:none;margin:0;padding:clamp(120px,11vw,160px) 0 20px;display:grid;gap:clamp(96px,9vw,132px);position:relative;z-index:1}
+.stop{width:calc(37% - 66px);display:flex;align-items:center;gap:20px}
+.stop:nth-child(odd){flex-direction:row-reverse;text-align:right}
+.stop:nth-child(even){margin-left:auto}
+.stop-logo{flex:none;width:84px;height:84px;border-radius:22px;background:#fff;display:grid;place-items:center;overflow:hidden;box-shadow:0 16px 30px -18px rgba(82,15,15,.55);font:800 34px var(--display);color:#8A1A18}
+.stop-logo img{width:100%;height:100%;object-fit:contain;padding:10px}
+.stop time{display:block;font-size:14px;color:var(--text-2)}
+.stop h3{font:700 clamp(22px,2.1vw,30px)/1.12 var(--display);letter-spacing:-.02em;margin:3px 0 5px;color:#140707;overflow-wrap:anywhere}
+.stop p{margin:0;font-size:16px;line-height:1.45;color:var(--text-2)}
+.rd-me{position:absolute;left:0;top:0;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;overflow:hidden;z-index:3;opacity:0;pointer-events:none;background:radial-gradient(120% 120% at 30% 15%,#E7B5AC,#C9352E 60%,#8A1A18);box-shadow:0 0 0 3px #fff,0 12px 24px -8px rgba(40,8,8,.6);transition:opacity .3s}
+.rd-me img{width:100%;height:100%;object-fit:cover;display:block}
+.rd-me.on{opacity:1}
+.abx-tools{justify-content:center;margin-top:clamp(56px,6vw,84px);position:relative;z-index:1}
+/* entrance states, only when the script is there to finish them */
+.abx.anim .portrait{opacity:0;transform:translateY(70px) scale(.82);transition:opacity .6s,transform 1s cubic-bezier(.2,1.2,.3,1)}
+.abx.anim .abx-head{opacity:0;transform:translateX(36px);transition:opacity .7s .35s,transform .9s var(--ease-out) .35s}
+.abx.anim .abx-bio{opacity:0;transform:translateX(-36px);transition:opacity .7s .45s,transform .9s var(--ease-out) .45s}
+.abx.anim.seen .portrait,.abx.anim.seen .abx-head,.abx.anim.seen .abx-bio{opacity:1;transform:none}
+.abx.anim .stop>div{opacity:0;transform:translateX(var(--from,-28px));transition:opacity .45s .1s,transform .6s var(--ease-out) .1s}
+.abx.anim .stop:nth-child(odd)>div{--from:28px}
+.abx.anim .stop-logo{transform:scale(0);transition:transform .55s cubic-bezier(.2,1.6,.35,1)}
+.abx.anim .stop.on>div,.abx.anim .stop.on .stop-logo{opacity:1;transform:none}
+@media (max-width:1000px){
+  .abx{display:flex;flex-direction:column}
+  .abx-top{display:contents}
+  .abx-head{order:1;text-align:center;position:relative;z-index:2}.abx-head .h2{font-size:clamp(32px,8.4vw,54px)}
+  .abx .portrait{order:2;width:min(74vw,360px);margin:28px auto 0;z-index:2}
+  .journey{order:3}
+  .abx-bio{order:4;max-width:620px;margin:56px auto 0;text-align:center;position:relative;z-index:1}
+  .abx-tools{order:5;margin-top:32px}
+}
+@media (max-width:700px){
+  .journey{padding-top:96px;gap:76px}
+  .stop{width:auto;gap:14px;min-height:96px}
+  .stop:nth-child(odd){flex-direction:row;text-align:left;margin:0 0 0 58px}
+  .stop:nth-child(even){flex-direction:row-reverse;text-align:right;margin:0 58px 0 0}
+  .abx.anim .stop:nth-child(odd)>div{--from:-20px}.abx.anim .stop:nth-child(even)>div{--from:20px}
+  .stop-logo{width:62px;height:62px;border-radius:17px;font-size:25px}.stop-logo img{padding:7px}
+  .stop h3{font-size:20px}.stop p{font-size:15px}
+  .rd-me{width:44px;height:44px;margin:-22px 0 0 -22px}
+  .abx .portrait .badge{padding:11px 13px;left:10px;right:10px;bottom:10px}.abx .portrait .badge b{font-size:15px}.abx .portrait .open{font-size:12px}
+}
 </style>
 
 </head>
@@ -1038,19 +1091,19 @@ body.chat-open .ask-pill{opacity:0;pointer-events:none;transition-delay:0s}
 
 <!-- =================== ABOUT =================== -->
 <section class="page tint light" id="about" aria-labelledby="ab-title">
-  <div class="container about">
-    <div class="portrait" data-cursor="Hi!">
-      <img id="abphoto" alt="Portrait" width="720" height="960" loading="lazy">
-      <div class="vf" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-      <span class="vf-meta rec" style="z-index:3">REC</span>
-      <div class="badge glass"><div><b id="abname"></b><small id="abloc"></small></div><span class="open" id="abstatus"></span></div>
+  <div class="container abx" id="abx">
+    <svg class="road" id="road" aria-hidden="true"><path class="rd-track"/><path class="rd-base"/><path class="rd-line"/></svg>
+    <div class="abx-top">
+      <div class="abx-head" id="abhead"></div>
+      <div class="portrait" id="abportrait" data-cursor="Hi!">
+        <img id="abphoto" alt="Portrait" width="720" height="960" loading="lazy">
+        <div class="badge glass"><div><b id="abname"></b><small id="abloc"></small></div><span class="open" id="abstatus"></span></div>
+      </div>
+      <div class="abx-bio" id="abbio"></div>
     </div>
-    <div>
-      <div id="abhead"></div>
-      <div id="abbio"></div>
-      <ol class="timeline" id="timeline"></ol>
-      <div class="stack" id="tools" aria-label="Tools"></div>
-    </div>
+    <ol class="journey" id="timeline" aria-label="Career journey"></ol>
+    <div class="stack abx-tools" id="tools" aria-label="Tools"></div>
+    <span class="rd-me" id="rdme" aria-hidden="true"><img src="mascot-face.webp" alt="" width="56" height="56"></span>
   </div>
 </section>
 

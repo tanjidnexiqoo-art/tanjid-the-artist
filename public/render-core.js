@@ -129,7 +129,7 @@ function parts(C) {
   txt('abname', P.name); txt('abloc', P.location); txt('abstatus', P.status);
   set('abhead', `<span class="label">${E(AB.label)}</span><h2 class="h2" id="ab-title">${accentTitle(AB.title, AB.accent)}</h2>`);
   set('abbio', String(AB.bio || '').split(/\n\s*\n/).filter(p => p.trim()).map(p => `<p class="lede">${E(p.trim())}</p>`).join(''));
-  set('timeline', (AB.timeline || []).map(t => `<li><time>${E(t.time)}</time><b>${E(t.title)}</b><span>${E(t.role)}</span></li>`).join(''));
+  set('timeline', (AB.timeline || []).map(t => `<li class="stop"><span class="stop-logo" aria-hidden="true">${U(t.logo) ? `<img src="${E(U(t.logo))}" alt="" loading="lazy">` : E(String(t.title || '').trim().charAt(0).toUpperCase())}</span><div><time>${E(t.time)}</time><h3>${E(t.title)}</h3><p>${E(t.role)}</p></div></li>`).join(''));
   attr('timeline', 'hidden', !(AB.timeline || []).length);
   set('tools', (AB.tools || []).map(t => `<span>${E(t)}</span>`).join(''));
 
