@@ -929,7 +929,7 @@ body.chat-open .ask-pill{opacity:0;pointer-events:none;transition-delay:0s}
 .road{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
 .road path{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .rd-track{stroke:rgba(20,7,7,.07);stroke-width:var(--rw,30)}
-.rd-base{stroke:#2A0B0A;stroke-width:var(--rw,30)}
+.road .rd-base{stroke-linecap:butt;stroke:#2A0B0A;stroke-width:var(--rw,30)}
 .road .rd-line{stroke:#E7B5AC;stroke-width:2.5;stroke-linecap:butt}
 .journey{list-style:none;margin:0;padding:clamp(120px,11vw,160px) 0 20px;display:grid;gap:clamp(96px,9vw,132px);position:relative;z-index:1}
 .stop{width:calc(37% - 66px);display:flex;align-items:center;gap:20px}
@@ -940,8 +940,8 @@ body.chat-open .ask-pill{opacity:0;pointer-events:none;transition-delay:0s}
 .stop time{display:block;font-size:14px;color:var(--text-2)}
 .stop h3{font:700 clamp(22px,2.1vw,30px)/1.12 var(--display);letter-spacing:-.02em;margin:3px 0 5px;color:#140707;overflow-wrap:anywhere}
 .stop p{margin:0;font-size:16px;line-height:1.45;color:var(--text-2)}
-.rd-me{position:absolute;left:0;top:0;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;overflow:hidden;z-index:3;opacity:0;pointer-events:none;background:radial-gradient(120% 120% at 30% 15%,#E7B5AC,#C9352E 60%,#8A1A18);box-shadow:0 0 0 3px #fff,0 12px 24px -8px rgba(40,8,8,.6);transition:opacity .3s}
-.rd-me img{width:100%;height:100%;object-fit:cover;display:block}
+.rd-me{position:absolute;left:0;top:0;width:54px;height:54px;margin:-27px 0 0 -27px;z-index:3;opacity:0;pointer-events:none;overflow:visible;transition:opacity .3s}
+.rd-me path{fill:#C9352E;stroke:#fff;stroke-width:3;stroke-linejoin:round}
 .rd-me.on{opacity:1}
 .abx-tools{justify-content:center;margin-top:clamp(56px,6vw,84px);position:relative;z-index:1}
 /* entrance states, only when the script is there to finish them */
@@ -970,7 +970,7 @@ body.chat-open .ask-pill{opacity:0;pointer-events:none;transition-delay:0s}
   .abx.anim .stop:nth-child(odd)>div{--from:-20px}.abx.anim .stop:nth-child(even)>div{--from:20px}
   .stop-logo{width:62px;height:62px;border-radius:17px;font-size:25px}.stop-logo img{padding:7px}
   .stop h3{font-size:20px}.stop p{font-size:15px}
-  .rd-me{width:44px;height:44px;margin:-22px 0 0 -22px}
+  .rd-me{width:40px;height:40px;margin:-20px 0 0 -20px}
   .abx .portrait .badge{padding:11px 13px;left:10px;right:10px;bottom:10px}.abx .portrait .badge b{font-size:15px}.abx .portrait .open{font-size:12px}
 }
 @media (max-width:1280px){.abx .portrait .badge{flex-wrap:wrap;gap:6px 12px;padding:12px 15px;left:12px;right:12px;bottom:12px}.abx .portrait .badge b,.abx .portrait .badge small,.abx .portrait .open{white-space:nowrap}.abx .portrait .badge b{font-size:15px}.abx .portrait .open{font-size:13px}}
@@ -1104,7 +1104,7 @@ body.chat-open .ask-pill{opacity:0;pointer-events:none;transition-delay:0s}
     </div>
     <ol class="journey" id="timeline" aria-label="Career journey"></ol>
     <div class="stack abx-tools" id="tools" aria-label="Tools"></div>
-    <span class="rd-me" id="rdme" aria-hidden="true"><img src="mascot-face.webp" alt="" width="56" height="56"></span>
+    <svg class="rd-me" id="rdme" viewBox="0 0 48 48" aria-hidden="true"><path d="M44 24 9 5v38z"/></svg>
   </div>
 </section>
 

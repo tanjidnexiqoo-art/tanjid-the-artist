@@ -177,7 +177,8 @@ function init(C) {
         base.style.strokeDasharray = `${cur} ${len + 60}`; base.style.visibility = cur > 1 ? '' : 'hidden';
         let dash = '', n = 0; while (n + 26 < cur) { dash += '12 14 '; n += 26; }
         line.style.strokeDasharray = `${dash}${Math.min(12, cur - n)} ${len + 60}`; line.style.visibility = cur > 1 ? '' : 'hidden';
-        const q = base.getPointAtLength(cur); me.style.transform = `translate(${q.x}px,${q.y}px)`;
+        const q = base.getPointAtLength(cur), q0 = base.getPointAtLength(Math.max(0, cur - 6)); // arrow head points along the road
+        me.style.transform = `translate(${q.x}px,${q.y}px) rotate(${cur > 1 ? Math.atan2(q.y - q0.y, q.x - q0.x) * 180 / Math.PI : 90}deg)`;
         me.classList.toggle('on', cur > 60);
         at.forEach((l, i) => { if (cur >= l - 1) stops[i].classList.add('on'); });
       };
