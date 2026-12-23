@@ -406,8 +406,8 @@ const PANES = {
   ] },
   clients: { title: 'Clients', render: () => [
     box('Heading', null, fields(C.clients, [{ key: 'label', label: 'Small label' }, { key: 'title', label: 'Title' }, { key: 'accent', label: 'Red serif words' }, { key: 'lede', label: 'Intro text', type: 'textarea', rows: 3 }])),
-    box('Client logos', 'Upload a transparent PNG or SVG. Without a logo the name is shown as text.', listEditor(C.clients.logos, { title: l => l.name, thumb: l => l.logo, addLabel: 'Add client', make: () => ({ logo: '', name: '', subtitle: '' }),
-      render: (l, redraw) => fields(l, [{ key: 'logo', label: 'Logo', type: 'media', accept: 'image', onChange: redraw }, { key: 'name', label: 'Client name' }, { key: 'subtitle', label: 'Small text under a text-only name' }]) })),
+    box('Client logos', 'Upload a transparent PNG or SVG. Without a logo the name is shown as text.', listEditor(C.clients.logos, { title: l => l.name, thumb: l => l.logo, addLabel: 'Add client', make: () => ({ logo: '', name: '', subtitle: '', url: '' }),
+      render: (l, redraw) => fields(l, [{ key: 'logo', label: 'Logo', type: 'media', accept: 'image', onChange: redraw }, { key: 'name', label: 'Client name' }, { key: 'subtitle', label: 'Small text under a text-only name' }, { key: 'url', label: 'Website link (optional)', placeholder: 'https://…', help: 'Clicking the logo opens this website in a new tab.' }]) })),
     box('Testimonials', 'Hidden on the site while the list is empty.', listEditor(C.clients.quotes, { title: q => q.name, subtitle: q => q.role, thumb: q => q.photo, addLabel: 'Add testimonial', make: () => ({ quote: '', name: '', role: '', photo: '' }),
       render: (q, redraw) => fields(q, [{ key: 'quote', label: 'Quote', type: 'textarea' }, { key: 'name', label: 'Name' }, { key: 'role', label: 'Role & company' }, { key: 'photo', label: 'Photo (optional)', type: 'media', accept: 'image', onChange: redraw }]) })),
   ] },

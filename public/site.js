@@ -212,6 +212,19 @@ function init(C) {
     }
   }
 
+  // client logos pop in one after another, each once it has scrolled into view
+  const lg = document.getElementById('logos');
+  if (lg && !reduce && 'IntersectionObserver' in window) {
+    lg.classList.add('pop');
+    const queue = []; let timer = 0;
+    const next = () => { const c = queue.shift(); if (c) { c.classList.add('on'); timer = setTimeout(next, 110); } else timer = 0; };
+    const lio = new IntersectionObserver(es => {
+      es.forEach(e => { if (e.isIntersecting) { lio.unobserve(e.target); queue.push(e.target); } });
+      if (!timer) next();
+    }, { threshold: .35, rootMargin: '0px 0px -6% 0px' });
+    [...lg.children].forEach(c => lio.observe(c));
+  }
+
   // active nav, jump bar, WhatsApp button
   function spy(sel) { const links = [...d.querySelectorAll(sel)], secs = links.map(a => d.querySelector(a.getAttribute('href')));
     return () => { let k = -1; secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < innerHeight * .45) k = i; }); links.forEach((l, i) => l.setAttribute('aria-current', i === k)); }; }

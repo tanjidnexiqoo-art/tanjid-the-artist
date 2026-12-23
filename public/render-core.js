@@ -118,7 +118,13 @@ function parts(C) {
   // clients
   const CL = C.clients || {};
   set('clhead', head(CL, 'cl-title'));
-  set('logos', (CL.logos || []).map(l => `<div>${l.logo ? `<img src="${E(U(l.logo))}" alt="${E(l.name)}" loading="lazy">` : `<b class="wm">${E(l.name)}</b>`}<small>${E(l.logo ? l.name : l.subtitle)}</small></div>`).join(''));
+  // each cell holds one logo; with a website it becomes a link that covers the whole cell
+  const site = u => { u = String(u || '').trim(); return !u ? '' : U(/^https?:\/\//i.test(u) ? u : /^[\w-]+(\.[\w-]+)+/.test(u) ? 'https://' + u : ''); };
+  set('logos', (CL.logos || []).map(l => {
+    const inner = `${l.logo ? `<img src="${E(U(l.logo))}" alt="${E(l.name)}">` : `<b class="wm">${E(l.name)}</b>`}<small>${E(l.logo ? l.name : l.subtitle)}</small>`;
+    const href = site(l.url);
+    return `<div>${href ? `<a class="lg" href="${E(href)}" target="_blank" rel="noopener" aria-label="${E(l.name)} website (opens in a new tab)">${inner}<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>` : `<span class="lg">${inner}</span>`}</div>`;
+  }).join(''));
   const q = (CL.quotes || []).filter(x => x.quote);
   set('quotes', q.map(x => `<figure class="quote glass"><p>${E(x.quote)}</p><figcaption class="who">${x.photo ? `<img src="${E(U(x.photo))}" alt="" style="width:44px;height:44px;border-radius:50%;object-fit:cover">` : '<i></i>'}<div>${E(x.name)}<small>${E(x.role)}</small></div></figcaption></figure>`).join(''));
   attr('quotes', 'hidden', !q.length);

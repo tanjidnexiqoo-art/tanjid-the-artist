@@ -281,12 +281,14 @@
       {
         "logo": "logos/heritage.png",
         "name": "Heritage Architects",
-        "subtitle": ""
+        "subtitle": "",
+        "url": "https://heritagearchitects.com.bd/"
       },
       {
         "logo": "logos/dpl.png",
         "name": "Dreamer Properties",
-        "subtitle": ""
+        "subtitle": "",
+        "url": "https://www.dplgroupbd.com/"
       },
       {
         "logo": "logos/greenbay.png",
@@ -301,7 +303,8 @@
       {
         "logo": "logos/yifo.png",
         "name": "YIFO",
-        "subtitle": ""
+        "subtitle": "",
+        "url": "https://cz-yifo.com/"
       },
       {
         "logo": "logos/nexiqoo.png",
@@ -341,7 +344,8 @@
       {
         "logo": "",
         "name": "Infusions Tech",
-        "subtitle": "SaaS & e-commerce"
+        "subtitle": "SaaS & e-commerce",
+        "url": "https://www.infusionstech.com/"
       },
       {
         "logo": "",

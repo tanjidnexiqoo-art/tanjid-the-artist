@@ -974,6 +974,21 @@ body.chat-open .ask-pill{opacity:0;pointer-events:none;transition-delay:0s}
   .abx .portrait .badge{padding:11px 13px;left:10px;right:10px;bottom:10px}.abx .portrait .badge b{font-size:15px}.abx .portrait .open{font-size:12px}
 }
 @media (max-width:1280px){.abx .portrait .badge{flex-wrap:wrap;gap:6px 12px;padding:12px 15px;left:12px;right:12px;bottom:12px}.abx .portrait .badge b,.abx .portrait .badge small,.abx .portrait .open{white-space:nowrap}.abx .portrait .badge b{font-size:15px}.abx .portrait .open{font-size:13px}}
+
+/* client logos: pop in one by one, link to the client's website */
+.logos2 div{position:relative}
+.logos2 .lg{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:inherit;text-decoration:none}
+.logos2 a.lg::after{content:"";position:absolute;inset:0}
+.logos2 a.lg:focus-visible{outline:0}
+.logos2 a.lg:focus-visible::after{outline:2px solid #C9352E;outline-offset:-4px;border-radius:8px}
+.logos2 .lg img,.logos2 .lg .wm{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.logos2 a.lg:hover img,.logos2 a.lg:hover .wm{transform:scale(1.07)}
+.logos2 .go{position:absolute;top:10px;right:10px;width:18px;height:18px;fill:none;stroke:#9B1F1C;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.55;transition:opacity .2s,transform .2s}
+.logos2 a.lg:hover .go{opacity:1;transform:translate(2px,-2px)}
+.logos2.pop>div:not(.on) .lg{opacity:0}
+.logos2.pop>.on .lg{animation:logo-pop .6s cubic-bezier(.34,1.56,.64,1) backwards}
+@keyframes logo-pop{0%{opacity:0;transform:scale(.3)}45%{opacity:1}100%{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.logos2.pop .lg{opacity:1!important;animation:none!important}}
 </style>
 
 </head>
