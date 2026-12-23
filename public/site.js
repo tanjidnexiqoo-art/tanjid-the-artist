@@ -54,51 +54,55 @@ function init(C) {
   else { requestAnimationFrame(playIntro); $('skip').onclick = endIntro; }
 
   // showreel hero
-  { const hero = $('home'), v = $('reelvid'), pb = $('reelplay'), cl = $('reelclose');
+  { const hero = $('home'), v = $('reelvid'), pb = $('reelplay'), cl = $('reelclose'), bg = hero.querySelector('.reelbg') || hero;
     if (reduce) { v.removeAttribute('autoplay'); v.pause(); }
-    const pill = d.createElement('button'); pill.className = 'sound-pill'; pill.type = 'button'; pill.hidden = true;
-    pill.innerHTML = '<svg class="i" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Tap for sound';
-    hero.appendChild(pill);
-    const unmute = () => { v.muted = false; pill.hidden = true; v.play().catch(() => {}); };
-    pill.addEventListener('click', e => { e.stopPropagation(); unmute(); });
-    const open = (auto) => { const ring = d.querySelector('.cursor'); if (ring) ring.classList.remove('big'); hero.classList.add('playing'); v.loop = false; v.controls = true; v.currentTime = 0; hero.removeAttribute('data-cursor');
-      v.muted = false;
-      v.play().then(() => { pill.hidden = true; }).catch(() => { v.muted = true; pill.hidden = false; v.play().catch(() => {}); });
-      if (!auto) pill.hidden = true; };
-    const close = () => { hero.classList.remove('playing'); pill.hidden = true; v.controls = false; v.muted = true; v.loop = true; hero._sync ? hero._sync() : (!reduce && v.play().catch(() => {})); hero.setAttribute('data-cursor', 'Play'); };
-    // autoplay mode: no "Watch the showreel" overlay — the reel plays full-size as soon as the site opens, looping.
-    // Browsers only allow sound after the visitor's first tap/click/key, so we try with sound and, if blocked,
-    // start muted and switch the sound on at the very first interaction anywhere on the page.
+    // sound toggle — the reel always starts muted; visitors switch sound on (and off) themselves
+    const ICON_ON = '<svg class="i" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const ICON_OFF = '<svg class="i" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4zM22 9l-6 6M16 9l6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const pill = d.createElement('button'); pill.className = 'sound-pill'; pill.type = 'button';
+    const paintPill = () => { pill.innerHTML = v.muted ? `${ICON_OFF}<span>Sound off</span>` : `${ICON_ON}<span>Sound on</span>`; pill.setAttribute('aria-pressed', String(!v.muted)); pill.setAttribute('aria-label', v.muted ? 'Turn the showreel sound on' : 'Turn the showreel sound off'); pill.classList.toggle('on', !v.muted); };
+    bg.appendChild(pill);
+    const setMuted = m => { v.muted = m; paintPill(); if (!m && v.paused && !v.ended) v.play().catch(() => {}); };
+    pill.addEventListener('click', e => { e.stopPropagation(); setMuted(!v.muted); });
+    v.muted = true; paintPill();
+
     const AUTO = !reduce && (C.hero || {}).autoplay !== false;
-    if (AUTO) { hero.classList.add('playing', 'auto'); hero.removeAttribute('data-cursor'); v.controls = false; }
-    const tryPlay = () => { v.loop = true; v.muted = false;
-      v.play().then(() => { pill.hidden = true; }).catch(() => { v.muted = true; pill.hidden = false; v.play().catch(() => {}); }); };
-    hero._autoplay = () => { if (!AUTO) return; v.currentTime = 0; tryPlay(); setTimeout(() => { v.controls = true; }, 1200); };
-    if (AUTO) {
-      const firstGesture = e => {
-        if (e.type === 'keydown' && ['Shift', 'Control', 'Alt', 'Meta', 'Tab'].includes(e.key)) return;
-        ['pointerdown', 'keydown', 'touchend'].forEach(t => removeEventListener(t, firstGesture, true));
-        if (v.muted) { v.muted = false; pill.hidden = true; if (heroVisibleNow()) v.play().catch(() => {}); }
-      };
-      ['pointerdown', 'keydown', 'touchend'].forEach(t => addEventListener(t, firstGesture, true));
-    }
+    const open = () => { const ring = d.querySelector('.cursor'); if (ring) ring.classList.remove('big'); hero.classList.add('playing'); v.loop = false; v.currentTime = 0; hero.removeAttribute('data-cursor'); v.play().catch(() => {}); };
+    const close = () => { hero.classList.remove('playing'); v.loop = true; hero._sync ? hero._sync() : (!reduce && v.play().catch(() => {})); hero.setAttribute('data-cursor', 'Play'); };
+    if (AUTO) { hero.classList.add('playing', 'auto'); hero.removeAttribute('data-cursor'); v.controls = false; v.loop = false; [cl, hero.querySelector('.reel-center')].forEach(el => el && el.remove()); }
+    hero._autoplay = () => { if (!AUTO) return; v.currentTime = 0; v.muted = !!v.muted; v.play().catch(() => {}); };
     const heroVisibleNow = () => { const r = hero.getBoundingClientRect(); return r.bottom > innerHeight * .35 && r.top < innerHeight * .65; };
     if (b.classList.contains('ready')) hero._autoplay();
-    // ambient glow behind the video on phones: paint a tiny copy of the current frame, blurred by CSS
+
+    // ambient glow (only used where CSS shows the canvas)
     const amb = $('reelblur'), ctx = amb && amb.getContext && amb.getContext('2d');
-    if (ctx && !reduce) {
-      let last = 0;
-      const paint = ts => { requestAnimationFrame(paint); if (ts - last < 180 || v.paused || v.readyState < 2 || getComputedStyle(amb).display === 'none') return; last = ts; try { ctx.drawImage(v, 0, 0, amb.width, amb.height); } catch (e) {} };
-      requestAnimationFrame(paint);
-    }
-    pb.addEventListener('click', e => { e.stopPropagation(); open(false); });
-    hero.addEventListener('click', e => { if (e.target.closest('a,button')) return; if (!hero.classList.contains('playing')) open(false); else if (v.muted) unmute(); });
-    cl.addEventListener('click', e => { e.stopPropagation(); close(); });
-    v.addEventListener('ended', () => { if (!AUTO) close(); });
-    addEventListener('keydown', e => { if (!AUTO && e.key === 'Escape' && hero.classList.contains('playing')) close(); });
+    if (ctx && !reduce) { let last = 0; const paint = ts => { requestAnimationFrame(paint); if (ts - last < 180 || v.paused || v.readyState < 2 || getComputedStyle(amb).display === 'none') return; last = ts; try { ctx.drawImage(v, 0, 0, amb.width, amb.height); } catch (e) {} }; requestAnimationFrame(paint); }
+
+    if (pb) pb.addEventListener('click', e => { e.stopPropagation(); open(); });
+    hero.addEventListener('click', e => { if (e.target.closest('a,button')) return; if (!hero.classList.contains('playing')) open(); });
+    if (cl) cl.addEventListener('click', e => { e.stopPropagation(); close(); });
+
+    // when the reel ends: hold on the last frame and glide down to the next section.
+    // Coming back up to the reel later starts it again from the beginning.
+    let restartOnReturn = false;
+    v.addEventListener('ended', () => {
+      if (!AUTO) return close();
+      hero.classList.add('ended');
+      if (heroVisibleNow()) setTimeout(() => { const next = $('me'); if (next && heroVisibleNow()) next.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'}); }, 700);
+    });
+
     // play only while the hero is on screen (at least ~35% visible) and the tab is open; pause otherwise
     let heroVisible = true;
-    const sync = () => { if (reduce) return; if (heroVisible && !d.hidden) { if (v.paused && !v.ended) v.play().catch(() => {}); } else if (!v.paused) v.pause(); };
+    const sync = () => {
+      if (reduce) return;
+      if (heroVisible && !d.hidden) {
+        if (v.ended || hero.classList.contains('ended')) { if (restartOnReturn) { restartOnReturn = false; hero.classList.remove('ended'); v.currentTime = 0; v.play().catch(() => {}); } }
+        else if (v.paused) v.play().catch(() => {});
+      } else {
+        if (!v.paused) v.pause();
+        if (v.ended || hero.classList.contains('ended')) restartOnReturn = true;
+      }
+    };
     new IntersectionObserver(([en]) => { heroVisible = en.isIntersecting && en.intersectionRatio >= .35; sync(); }, {threshold: [0, .35, .6, 1]}).observe(hero);
     d.addEventListener('visibilitychange', sync);
     hero._sync = sync;

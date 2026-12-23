@@ -360,7 +360,7 @@ const PANES = {
     box('Showreel video', 'The full-screen video at the top. Use an MP4 (H.264). Around 1080p and under 30 MB loads well.', fields(C.hero, [
       { key: 'video', label: 'Video', type: 'media', accept: 'video', posterKey: 'poster', clearable: false }, { key: 'poster', label: 'Cover image', type: 'media', accept: 'image' },
       { key: 'videoMobile', label: 'Lighter video for phones (optional, ~720p)', type: 'media', accept: 'video', help: 'Phones load this one instead, so the site opens faster on mobile data.' },
-      { key: 'autoplay', label: 'Start the showreel automatically when the site opens (with sound if the browser allows)', type: 'bool', defaultTrue: true, full: true },
+      { key: 'autoplay', label: 'Start the showreel automatically when the site opens (muted — visitors can switch the sound on)', type: 'bool', defaultTrue: true, full: true },
       { key: 'label', label: 'Small label (top-left)' }, { key: 'title', label: 'Play button title' }, { key: 'subtitle', label: 'Play button subtitle', full: true }])),
   ] },
   spotlight: { title: 'Name & featured cards', render: () => [
