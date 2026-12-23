@@ -1,22 +1,63 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
   "buildCommand": "",
   "installCommand": "",
   "outputDirectory": "public",
   "cleanUrls": false,
   "rewrites": [
-    { "source": "/", "destination": "/api/index?__p=/" },
-    { "source": "/index.html", "destination": "/api/index?__p=/" },
-    { "source": "/robots.txt", "destination": "/api/index?__p=/robots.txt" },
-    { "source": "/sitemap.xml", "destination": "/api/index?__p=/sitemap.xml" },
-    { "source": "/content.json", "destination": "/api/index?__p=/content.json" },
-    { "source": "/admin", "destination": "/admin.html" },
-    { "source": "/api/:path((?!index$).*)", "destination": "/api/index?__p=/api/:path" }
+    {
+      "source": "/",
+      "destination": "/api/index?__p=/"
+    },
+    {
+      "source": "/index.html",
+      "destination": "/api/index?__p=/"
+    },
+    {
+      "source": "/robots.txt",
+      "destination": "/api/index?__p=/robots.txt"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/index?__p=/sitemap.xml"
+    },
+    {
+      "source": "/content.json",
+      "destination": "/api/index?__p=/content.json"
+    },
+    {
+      "source": "/admin",
+      "destination": "/admin.html"
+    },
+    {
+      "source": "/api/:path((?!index$).*)",
+      "destination": "/api/index?__p=/api/:path"
+    }
   ],
   "functions": {
-    "api/index.js": { "includeFiles": "{templates/**,data/content.json,public/render-core.js}" }
+    "api/index.js": {
+      "includeFiles": "{templates/**,data/content.json,public/render-core.js}"
+    }
   },
   "headers": [
-    { "source": "/(.*)\\.(webp|jpg|png|svg|mp4|ico)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }] },
-    { "source": "/admin.html", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
+    {
+      "source": "/(.*)\\.(webp|jpg|png|svg|mp4|ico)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    },
+    {
+      "source": "/admin.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    }
   ]
 }
